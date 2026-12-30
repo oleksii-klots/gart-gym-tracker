@@ -1,0 +1,54 @@
+{
+ "_comment": "Captured from origin/master 7058c7f (production v0.1.39) with tests/conftest.py's seeding and no overrides: the default plan for these (starter template sort order, seed) pairs. `groups` is [[muscle_group_id, [exercise ids]], ...] in payload order. A change that leaves generation untouched must reproduce this byte for byte. Renumbered once: 2026-12-13-exercise-library-expansion §2 appends four seed rows (ids 66-69), so the fixed core default moves 66 -> 70; every other id in these plans is unchanged, i.e. the same exercises in the same order.",
+ "generated_by": "origin/master 7058c7f",
+ "plans": {
+  "day1-seed42": {
+   "groups": [
+    ["back", [2, 8, 4]],
+    ["chest", [13, 10, 14]],
+    ["biceps", [26, 25, 20]],
+    ["triceps", [32, 27, 28]],
+    ["abs", [70]]
+   ],
+   "per_group_count": 3,
+   "total_exercises": 13,
+   "warnings": []
+  },
+  "day1-seed7": {
+   "groups": [
+    ["back", [7, 4, 2]],
+    ["chest", [9, 15, 13]],
+    ["biceps", [26, 25, 22]],
+    ["triceps", [32, 29, 27]],
+    ["abs", [70]]
+   ],
+   "per_group_count": 3,
+   "total_exercises": 13,
+   "warnings": []
+  },
+  "day2-seed11": {
+   "groups": [
+    ["shoulders", [34, 38, 37]],
+    ["quads", [48, 46, 42]],
+    ["hamstrings_glutes", [59, 56, 58]],
+    ["calves", [62]],
+    ["abs", [70]]
+   ],
+   "per_group_count": 3,
+   "total_exercises": 11,
+   "warnings": []
+  },
+  "day2-seed3": {
+   "groups": [
+    ["shoulders", [34, 38, 39]],
+    ["quads", [42, 44, 47]],
+    ["hamstrings_glutes", [59, 56, 58]],
+    ["calves", [61]],
+    ["abs", [70]]
+   ],
+   "per_group_count": 3,
+   "total_exercises": 11,
+   "warnings": []
+  }
+ }
+}

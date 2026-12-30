@@ -1,0 +1,533 @@
+{
+  "about": "Curated seed -> free-exercise-db provenance links. Trainer review 2026-12-11. Not wired into code.",
+  "rule": "link only when the dataset movement is the same; never point at a source_id that the curated import already owns (unique)",
+  "counts": {
+    "seed_rows": 65,
+    "linked": 52,
+    "exact": 47,
+    "variant": 5,
+    "none": 13
+  },
+  "entries": [
+    {
+      "seed": "Lat pulldown",
+      "group": "back",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "усі лат-пулдауни датасету вже імпортовані (277); вільного немає"
+    },
+    {
+      "seed": "Seated cable row",
+      "group": "back",
+      "source_id": "Seated_Cable_Rows",
+      "match": "exact",
+      "name_en": "Seated Cable Rows",
+      "note": null
+    },
+    {
+      "seed": "One-arm dumbbell row",
+      "group": "back",
+      "source_id": "One-Arm_Dumbbell_Row",
+      "match": "exact",
+      "name_en": "One-Arm Dumbbell Row",
+      "note": null
+    },
+    {
+      "seed": "Barbell bent-over row",
+      "group": "back",
+      "source_id": "Bent_Over_Barbell_Row",
+      "match": "exact",
+      "name_en": "Bent Over Barbell Row",
+      "note": null
+    },
+    {
+      "seed": "T-bar row",
+      "group": "back",
+      "source_id": "T-Bar_Row_with_Handle",
+      "match": "exact",
+      "name_en": "T-Bar Row with Handle",
+      "note": "у датасеті позначена як barbell; рух той самий"
+    },
+    {
+      "seed": "Straight-arm pulldown",
+      "group": "back",
+      "source_id": "Straight-Arm_Pulldown",
+      "match": "exact",
+      "name_en": "Straight-Arm Pulldown",
+      "note": null
+    },
+    {
+      "seed": "Assisted pull-up",
+      "group": "back",
+      "source_id": "Band_Assisted_Pull-Up",
+      "match": "variant",
+      "name_en": "Band Assisted Pull-Up",
+      "note": "асист машиною vs еспандером; рух той самий"
+    },
+    {
+      "seed": "Machine row",
+      "group": "back",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "машинні тяги датасету всі вже імпортовані"
+    },
+    {
+      "seed": "Flat dumbbell press",
+      "group": "chest",
+      "source_id": "Dumbbell_Bench_Press",
+      "match": "exact",
+      "name_en": "Dumbbell Bench Press",
+      "note": null
+    },
+    {
+      "seed": "Incline dumbbell press (30°)",
+      "group": "chest",
+      "source_id": "Incline_Dumbbell_Press",
+      "match": "exact",
+      "name_en": "Incline Dumbbell Press",
+      "note": null
+    },
+    {
+      "seed": "Dumbbell fly",
+      "group": "chest",
+      "source_id": "Dumbbell_Flyes",
+      "match": "exact",
+      "name_en": "Dumbbell Flyes",
+      "note": null
+    },
+    {
+      "seed": "Cable fly",
+      "group": "chest",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "єдиний вільний кабельний кросовер віддано «Cable crossover»"
+    },
+    {
+      "seed": "Barbell bench press",
+      "group": "chest",
+      "source_id": "Barbell_Bench_Press_-_Medium_Grip",
+      "match": "exact",
+      "name_en": "Barbell Bench Press - Medium Grip",
+      "note": "середній хват = наш стандарт"
+    },
+    {
+      "seed": "Machine chest press",
+      "group": "chest",
+      "source_id": "Machine_Bench_Press",
+      "match": "exact",
+      "name_en": "Machine Bench Press",
+      "note": null
+    },
+    {
+      "seed": "Push-up",
+      "group": "chest",
+      "source_id": "Pushups",
+      "match": "exact",
+      "name_en": "Pushups",
+      "note": null
+    },
+    {
+      "seed": "Cable crossover",
+      "group": "chest",
+      "source_id": "Cable_Crossover",
+      "match": "exact",
+      "name_en": "Cable Crossover",
+      "note": null
+    },
+    {
+      "seed": "Incline barbell press",
+      "group": "chest",
+      "source_id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+      "match": "exact",
+      "name_en": "Barbell Incline Bench Press - Medium Grip",
+      "note": null
+    },
+    {
+      "seed": "Standing dumbbell curl",
+      "group": "biceps",
+      "source_id": "Dumbbell_Bicep_Curl",
+      "match": "exact",
+      "name_en": "Dumbbell Bicep Curl",
+      "note": null
+    },
+    {
+      "seed": "Hammer curl",
+      "group": "biceps",
+      "source_id": "Hammer_Curls",
+      "match": "exact",
+      "name_en": "Hammer Curls",
+      "note": null
+    },
+    {
+      "seed": "EZ-bar curl",
+      "group": "biceps",
+      "source_id": "EZ-Bar_Curl",
+      "match": "exact",
+      "name_en": "EZ-Bar Curl",
+      "note": null
+    },
+    {
+      "seed": "Incline dumbbell curl",
+      "group": "biceps",
+      "source_id": "Incline_Dumbbell_Curl",
+      "match": "exact",
+      "name_en": "Incline Dumbbell Curl",
+      "note": null
+    },
+    {
+      "seed": "Cable curl",
+      "group": "biceps",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "кабельні згинання датасету всі імпортовані"
+    },
+    {
+      "seed": "Preacher curl",
+      "group": "biceps",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "Machine Preacher Curls уже в бібліотеці"
+    },
+    {
+      "seed": "Concentration curl",
+      "group": "biceps",
+      "source_id": "Concentration_Curls",
+      "match": "exact",
+      "name_en": "Concentration Curls",
+      "note": null
+    },
+    {
+      "seed": "Assisted chin-up (underhand)",
+      "group": "biceps",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "Chin-Up уже в бібліотеці; band-assisted зайнятий іншим рядком"
+    },
+    {
+      "seed": "Negative chin-up",
+      "group": "biceps",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "негативних підтягувань у датасеті немає"
+    },
+    {
+      "seed": "Cable rope pushdown",
+      "group": "triceps",
+      "source_id": "Triceps_Pushdown_-_Rope_Attachment",
+      "match": "exact",
+      "name_en": "Triceps Pushdown - Rope Attachment",
+      "note": null
+    },
+    {
+      "seed": "Seated overhead dumbbell extension",
+      "group": "triceps",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "Seated Triceps Press уже в бібліотеці; решта вільних — інше положення"
+    },
+    {
+      "seed": "Dumbbell kickback",
+      "group": "triceps",
+      "source_id": "Tricep_Dumbbell_Kickback",
+      "match": "exact",
+      "name_en": "Tricep Dumbbell Kickback",
+      "note": null
+    },
+    {
+      "seed": "Cable bar pushdown",
+      "group": "triceps",
+      "source_id": "Triceps_Pushdown",
+      "match": "exact",
+      "name_en": "Triceps Pushdown",
+      "note": null
+    },
+    {
+      "seed": "Skull crusher (EZ bar)",
+      "group": "triceps",
+      "source_id": "EZ-Bar_Skullcrusher",
+      "match": "exact",
+      "name_en": "EZ-Bar Skullcrusher",
+      "note": null
+    },
+    {
+      "seed": "Close-grip bench press",
+      "group": "triceps",
+      "source_id": "Close-Grip_Barbell_Bench_Press",
+      "match": "exact",
+      "name_en": "Close-Grip Barbell Bench Press",
+      "note": null
+    },
+    {
+      "seed": "Bench dips",
+      "group": "triceps",
+      "source_id": "Bench_Dips",
+      "match": "exact",
+      "name_en": "Bench Dips",
+      "note": null
+    },
+    {
+      "seed": "Seated dumbbell press",
+      "group": "shoulders",
+      "source_id": "Seated_Dumbbell_Press",
+      "match": "exact",
+      "name_en": "Seated Dumbbell Press",
+      "note": null
+    },
+    {
+      "seed": "Lateral raise",
+      "group": "shoulders",
+      "source_id": "Side_Lateral_Raise",
+      "match": "exact",
+      "name_en": "Side Lateral Raise",
+      "note": null
+    },
+    {
+      "seed": "Rear-delt fly (reverse pec-deck)",
+      "group": "shoulders",
+      "source_id": "Reverse_Machine_Flyes",
+      "match": "exact",
+      "name_en": "Reverse Machine Flyes",
+      "note": null
+    },
+    {
+      "seed": "Face pull",
+      "group": "shoulders",
+      "source_id": "Face_Pull",
+      "match": "exact",
+      "name_en": "Face Pull",
+      "note": null
+    },
+    {
+      "seed": "Machine shoulder press",
+      "group": "shoulders",
+      "source_id": "Machine_Shoulder_Military_Press",
+      "match": "exact",
+      "name_en": "Machine Shoulder (Military) Press",
+      "note": null
+    },
+    {
+      "seed": "Front raise",
+      "group": "shoulders",
+      "source_id": "Front_Dumbbell_Raise",
+      "match": "exact",
+      "name_en": "Front Dumbbell Raise",
+      "note": null
+    },
+    {
+      "seed": "Upright row",
+      "group": "shoulders",
+      "source_id": "Upright_Barbell_Row",
+      "match": "exact",
+      "name_en": "Upright Barbell Row",
+      "note": null
+    },
+    {
+      "seed": "Behind-the-neck press",
+      "group": "shoulders",
+      "source_id": "Standing_Barbell_Press_Behind_Neck",
+      "match": "exact",
+      "name_en": "Standing Barbell Press Behind Neck",
+      "note": null
+    },
+    {
+      "seed": "Barbell squat",
+      "group": "quads",
+      "source_id": "Barbell_Squat",
+      "match": "exact",
+      "name_en": "Barbell Squat",
+      "note": null
+    },
+    {
+      "seed": "Leg press",
+      "group": "quads",
+      "source_id": "Leg_Press",
+      "match": "exact",
+      "name_en": "Leg Press",
+      "note": null
+    },
+    {
+      "seed": "Walking lunges",
+      "group": "quads",
+      "source_id": "Barbell_Walking_Lunge",
+      "match": "variant",
+      "name_en": "Barbell Walking Lunge",
+      "note": "штанга замість гантелей; патерн той самий"
+    },
+    {
+      "seed": "Leg extension",
+      "group": "quads",
+      "source_id": "Leg_Extensions",
+      "match": "exact",
+      "name_en": "Leg Extensions",
+      "note": null
+    },
+    {
+      "seed": "Goblet squat",
+      "group": "quads",
+      "source_id": "Goblet_Squat",
+      "match": "variant",
+      "name_en": "Goblet Squat",
+      "note": "у датасеті з гирею (kettlebells); рух той самий"
+    },
+    {
+      "seed": "Bulgarian split squat",
+      "group": "quads",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "болгарського (задня нога на опорі) у датасеті немає"
+    },
+    {
+      "seed": "Hack squat",
+      "group": "quads",
+      "source_id": "Hack_Squat",
+      "match": "exact",
+      "name_en": "Hack Squat",
+      "note": null
+    },
+    {
+      "seed": "Step-ups",
+      "group": "quads",
+      "source_id": "Dumbbell_Step_Ups",
+      "match": "exact",
+      "name_en": "Dumbbell Step Ups",
+      "note": null
+    },
+    {
+      "seed": "Wall sit",
+      "group": "quads",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "ізометрії в датасеті немає"
+    },
+    {
+      "seed": "Terminal knee extension",
+      "group": "quads",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "реабілітаційної вправи в датасеті немає"
+    },
+    {
+      "seed": "Leg press, short range",
+      "group": "quads",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "свідомо укорочена амплітуда — чужі кроки вводили б в оману"
+    },
+    {
+      "seed": "Romanian deadlift",
+      "group": "hamstrings_glutes",
+      "source_id": "Romanian_Deadlift",
+      "match": "exact",
+      "name_en": "Romanian Deadlift",
+      "note": null
+    },
+    {
+      "seed": "Lying leg curl",
+      "group": "hamstrings_glutes",
+      "source_id": "Lying_Leg_Curls",
+      "match": "exact",
+      "name_en": "Lying Leg Curls",
+      "note": null
+    },
+    {
+      "seed": "Seated leg curl",
+      "group": "hamstrings_glutes",
+      "source_id": "Seated_Leg_Curl",
+      "match": "exact",
+      "name_en": "Seated Leg Curl",
+      "note": null
+    },
+    {
+      "seed": "Glute bridge / hip thrust",
+      "group": "hamstrings_glutes",
+      "source_id": "Barbell_Hip_Thrust",
+      "match": "variant",
+      "name_en": "Barbell Hip Thrust",
+      "note": "у нас міст/поштовх; фото і кроки — hip thrust зі штангою"
+    },
+    {
+      "seed": "Hyperextension",
+      "group": "hamstrings_glutes",
+      "source_id": "Hyperextensions_Back_Extensions",
+      "match": "exact",
+      "name_en": "Hyperextensions (Back Extensions)",
+      "note": "у датасеті equipment=other (лава), рух той самий"
+    },
+    {
+      "seed": "Good morning",
+      "group": "hamstrings_glutes",
+      "source_id": "Stiff_Leg_Barbell_Good_Morning",
+      "match": "exact",
+      "name_en": "Stiff Leg Barbell Good Morning",
+      "note": null
+    },
+    {
+      "seed": "Cable pull-through",
+      "group": "hamstrings_glutes",
+      "source_id": "Pull_Through",
+      "match": "exact",
+      "name_en": "Pull Through",
+      "note": null
+    },
+    {
+      "seed": "Standing calf raise",
+      "group": "calves",
+      "source_id": "Standing_Barbell_Calf_Raise",
+      "match": "variant",
+      "name_en": "Standing Barbell Calf Raise",
+      "note": "у нас тренажер, у датасеті штанга; патерн той самий"
+    },
+    {
+      "seed": "Seated calf raise",
+      "group": "calves",
+      "source_id": "Seated_Calf_Raise",
+      "match": "exact",
+      "name_en": "Seated Calf Raise",
+      "note": null
+    },
+    {
+      "seed": "Leg-press calf press",
+      "group": "calves",
+      "source_id": "Calf_Press_On_The_Leg_Press_Machine",
+      "match": "exact",
+      "name_en": "Calf Press On The Leg Press Machine",
+      "note": null
+    },
+    {
+      "seed": "Standing dumbbell calf raise",
+      "group": "calves",
+      "source_id": "Standing_Dumbbell_Calf_Raise",
+      "match": "exact",
+      "name_en": "Standing Dumbbell Calf Raise",
+      "note": null
+    },
+    {
+      "seed": "Single-leg calf raise",
+      "group": "calves",
+      "source_id": null,
+      "match": "none",
+      "name_en": null,
+      "note": "вправу з однією ногою без опори датасет не містить"
+    },
+    {
+      "seed": "Donkey calf raise",
+      "group": "calves",
+      "source_id": "Donkey_Calf_Raises",
+      "match": "exact",
+      "name_en": "Donkey Calf Raises",
+      "note": null
+    }
+  ]
+}

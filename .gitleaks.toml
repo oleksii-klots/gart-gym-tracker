@@ -1,0 +1,19 @@
+# Gitleaks configuration for gym-tracker.
+#
+# Extends the built-in default rules. The file intentionally ships no
+# [allowlist] table (gitleaks rejects an empty allowlist): every default secret
+# rule applies to the whole history.
+#
+# Every future allowlist entry (paths, regexes, commits or stopwords) MUST live
+# in an [allowlist] table and be preceded by these two comment lines, in this
+# order:
+#
+#   # reason: <why the match is a false positive>
+#   # review-by: YYYY-MM-DD
+#
+# Entries whose review date has passed must be re-reviewed or removed.
+
+title = "gym-tracker"
+
+[extend]
+useDefault = true

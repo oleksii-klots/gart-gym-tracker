@@ -1,0 +1,2803 @@
+[
+ {
+  "source_id": "3_4_Sit-Up",
+  "name_en": "3/4 Sit-Up",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Ab_Crunch_Machine",
+  "name_en": "Ab Crunch Machine",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Alternating_Cable_Shoulder_Press",
+  "name_en": "Alternating Cable Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Alternating_Deltoid_Raise",
+  "name_en": "Alternating Deltoid Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Arnold_Dumbbell_Press",
+  "name_en": "Arnold Dumbbell Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Around_The_Worlds",
+  "name_en": "Around The Worlds",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Barbell_Ab_Rollout",
+  "name_en": "Barbell Ab Rollout",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Curl",
+  "name_en": "Barbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Barbell_Curls_Lying_Against_An_Incline",
+  "name_en": "Barbell Curls Lying Against An Incline",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Barbell_Deadlift",
+  "name_en": "Barbell Deadlift",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Barbell_Guillotine_Bench_Press",
+  "name_en": "Barbell Guillotine Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Barbell_Incline_Shoulder_Raise",
+  "name_en": "Barbell Incline Shoulder Raise",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Lunge",
+  "name_en": "Barbell Lunge",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Barbell_Rear_Delt_Row",
+  "name_en": "Barbell Rear Delt Row",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Rollout_from_Bench",
+  "name_en": "Barbell Rollout from Bench",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Seated_Calf_Raise",
+  "name_en": "Barbell Seated Calf Raise",
+  "muscle_group_id": "calves",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Shoulder_Press",
+  "name_en": "Barbell Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Shrug",
+  "name_en": "Barbell Shrug",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Shrug_Behind_The_Back",
+  "name_en": "Barbell Shrug Behind The Back",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Barbell_Side_Bend",
+  "name_en": "Barbell Side Bend",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Barbell_Side_Split_Squat",
+  "name_en": "Barbell Side Split Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Barbell_Step_Ups",
+  "name_en": "Barbell Step Ups",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Bent-Arm_Barbell_Pullover",
+  "name_en": "Bent-Arm Barbell Pullover",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Bent-Arm_Dumbbell_Pullover",
+  "name_en": "Bent-Arm Dumbbell Pullover",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
+  "name_en": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Bent_Over_Low-Pulley_Side_Lateral",
+  "name_en": "Bent Over Low-Pulley Side Lateral",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Bent_Over_Two-Arm_Long_Bar_Row",
+  "name_en": "Bent Over Two-Arm Long Bar Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Bent_Over_Two-Dumbbell_Row",
+  "name_en": "Bent Over Two-Dumbbell Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+  "name_en": "Bent Over Two-Dumbbell Row With Palms In",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Bradford_Rocky_Presses",
+  "name_en": "Bradford/Rocky Presses",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Butterfly",
+  "name_en": "Butterfly",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Chest_Press",
+  "name_en": "Cable Chest Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Crunch",
+  "name_en": "Cable Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Deadlifts",
+  "name_en": "Cable Deadlifts",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Cable_Hammer_Curls_-_Rope_Attachment",
+  "name_en": "Cable Hammer Curls - Rope Attachment",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Incline_Pushdown",
+  "name_en": "Cable Incline Pushdown",
+  "muscle_group_id": "back",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Incline_Triceps_Extension",
+  "name_en": "Cable Incline Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Internal_Rotation",
+  "name_en": "Cable Internal Rotation",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Iron_Cross",
+  "name_en": "Cable Iron Cross",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Lying_Triceps_Extension",
+  "name_en": "Cable Lying Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Cable_One_Arm_Tricep_Extension",
+  "name_en": "Cable One Arm Tricep Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Preacher_Curl",
+  "name_en": "Cable Preacher Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Rear_Delt_Fly",
+  "name_en": "Cable Rear Delt Fly",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Reverse_Crunch",
+  "name_en": "Cable Reverse Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Rope_Overhead_Triceps_Extension",
+  "name_en": "Cable Rope Overhead Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Cable_Rope_Rear-Delt_Rows",
+  "name_en": "Cable Rope Rear-Delt Rows",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Russian_Twists",
+  "name_en": "Cable Russian Twists",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Seated_Crunch",
+  "name_en": "Cable Seated Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Seated_Lateral_Raise",
+  "name_en": "Cable Seated Lateral Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Shoulder_Press",
+  "name_en": "Cable Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cable_Shrugs",
+  "name_en": "Cable Shrugs",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Calf-Machine_Shoulder_Shrug",
+  "name_en": "Calf-Machine Shoulder Shrug",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Chin-Up",
+  "name_en": "Chin-Up",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Close-Grip_Dumbbell_Press",
+  "name_en": "Close-Grip Dumbbell Press",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Close-Grip_EZ-Bar_Curl_with_Band",
+  "name_en": "Close-Grip EZ-Bar Curl with Band",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Close-Grip_EZ-Bar_Press",
+  "name_en": "Close-Grip EZ-Bar Press",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Close-Grip_EZ_Bar_Curl",
+  "name_en": "Close-Grip EZ Bar Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Close-Grip_Front_Lat_Pulldown",
+  "name_en": "Close-Grip Front Lat Pulldown",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Close-Grip_Standing_Barbell_Curl",
+  "name_en": "Close-Grip Standing Barbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Cross-Body_Crunch",
+  "name_en": "Cross-Body Crunch",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cross_Body_Hammer_Curl",
+  "name_en": "Cross Body Hammer Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Crunch_-_Hands_Overhead",
+  "name_en": "Crunch - Hands Overhead",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Crunches",
+  "name_en": "Crunches",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Cuban_Press",
+  "name_en": "Cuban Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Barbell_Bench_Press",
+  "name_en": "Decline Barbell Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Crunch",
+  "name_en": "Decline Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Dumbbell_Bench_Press",
+  "name_en": "Decline Dumbbell Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Dumbbell_Flyes",
+  "name_en": "Decline Dumbbell Flyes",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Dumbbell_Triceps_Extension",
+  "name_en": "Decline Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_EZ_Bar_Triceps_Extension",
+  "name_en": "Decline EZ Bar Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Oblique_Crunch",
+  "name_en": "Decline Oblique Crunch",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Reverse_Crunch",
+  "name_en": "Decline Reverse Crunch",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Decline_Smith_Press",
+  "name_en": "Decline Smith Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dip_Machine",
+  "name_en": "Dip Machine",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Drag_Curl",
+  "name_en": "Drag Curl",
+  "muscle_group_id": "biceps",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Dumbbell_Alternate_Bicep_Curl",
+  "name_en": "Dumbbell Alternate Bicep Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Bench_Press_with_Neutral_Grip",
+  "name_en": "Dumbbell Bench Press with Neutral Grip",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Incline_Row",
+  "name_en": "Dumbbell Incline Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Incline_Shoulder_Raise",
+  "name_en": "Dumbbell Incline Shoulder Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Lunges",
+  "name_en": "Dumbbell Lunges",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
+  "name_en": "Dumbbell Lying One-Arm Rear Lateral Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Lying_Rear_Lateral_Raise",
+  "name_en": "Dumbbell Lying Rear Lateral Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_One-Arm_Shoulder_Press",
+  "name_en": "Dumbbell One-Arm Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_One-Arm_Triceps_Extension",
+  "name_en": "Dumbbell One-Arm Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_One-Arm_Upright_Row",
+  "name_en": "Dumbbell One-Arm Upright Row",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Dumbbell_Prone_Incline_Curl",
+  "name_en": "Dumbbell Prone Incline Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Raise",
+  "name_en": "Dumbbell Raise",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Rear_Lunge",
+  "name_en": "Dumbbell Rear Lunge",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Dumbbell_Scaption",
+  "name_en": "Dumbbell Scaption",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Seated_One-Leg_Calf_Raise",
+  "name_en": "Dumbbell Seated One-Leg Calf Raise",
+  "muscle_group_id": "calves",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Shoulder_Press",
+  "name_en": "Dumbbell Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Shrug",
+  "name_en": "Dumbbell Shrug",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Side_Bend",
+  "name_en": "Dumbbell Side Bend",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Dumbbell_Squat",
+  "name_en": "Dumbbell Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Dumbbell_Squat_To_A_Bench",
+  "name_en": "Dumbbell Squat To A Bench",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Dumbbell_Tricep_Extension_-Pronated_Grip",
+  "name_en": "Dumbbell Tricep Extension -Pronated Grip",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Elevated_Back_Lunge",
+  "name_en": "Elevated Back Lunge",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Elevated_Cable_Rows",
+  "name_en": "Elevated Cable Rows",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "External_Rotation",
+  "name_en": "External Rotation",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "External_Rotation_with_Cable",
+  "name_en": "External Rotation with Cable",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Flat_Bench_Cable_Flyes",
+  "name_en": "Flat Bench Cable Flyes",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Flat_Bench_Lying_Leg_Raise",
+  "name_en": "Flat Bench Lying Leg Raise",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Flexor_Incline_Dumbbell_Curls",
+  "name_en": "Flexor Incline Dumbbell Curls",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Frog_Sit-Ups",
+  "name_en": "Frog Sit-Ups",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Front_Cable_Raise",
+  "name_en": "Front Cable Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Front_Incline_Dumbbell_Raise",
+  "name_en": "Front Incline Dumbbell Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Front_Raise_And_Pullover",
+  "name_en": "Front Raise And Pullover",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Front_Squat_Clean_Grip",
+  "name_en": "Front Squat (Clean Grip)",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": true,
+  "knee_risk": true,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Full_Range-Of-Motion_Lat_Pulldown",
+  "name_en": "Full Range-Of-Motion Lat Pulldown",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Hammer_Grip_Incline_DB_Bench_Press",
+  "name_en": "Hammer Grip Incline DB Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "High_Cable_Curls",
+  "name_en": "High Cable Curls",
+  "muscle_group_id": "biceps",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Barbell_Triceps_Extension",
+  "name_en": "Incline Barbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Bench_Pull",
+  "name_en": "Incline Bench Pull",
+  "muscle_group_id": "back",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Cable_Chest_Press",
+  "name_en": "Incline Cable Chest Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Cable_Flye",
+  "name_en": "Incline Cable Flye",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Dumbbell_Flyes",
+  "name_en": "Incline Dumbbell Flyes",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Dumbbell_Flyes_-_With_A_Twist",
+  "name_en": "Incline Dumbbell Flyes - With A Twist",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Hammer_Curls",
+  "name_en": "Incline Hammer Curls",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Incline_Inner_Biceps_Curl",
+  "name_en": "Incline Inner Biceps Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "JM_Press",
+  "name_en": "JM Press",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Jackknife_Sit-Up",
+  "name_en": "Jackknife Sit-Up",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Janda_Sit-Up",
+  "name_en": "Janda Sit-Up",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists",
+  "name_en": "Kneeling Cable Crunch With Alternating Oblique Twists",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Kneeling_Cable_Triceps_Extension",
+  "name_en": "Kneeling Cable Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Kneeling_High_Pulley_Row",
+  "name_en": "Kneeling High Pulley Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Kneeling_Single-Arm_High_Pulley_Row",
+  "name_en": "Kneeling Single-Arm High Pulley Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Landmine_180s",
+  "name_en": "Landmine 180's",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Landmine_Linear_Jammer",
+  "name_en": "Landmine Linear Jammer",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_Chest_Press",
+  "name_en": "Leverage Chest Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_Deadlift",
+  "name_en": "Leverage Deadlift",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Leverage_Decline_Chest_Press",
+  "name_en": "Leverage Decline Chest Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_High_Row",
+  "name_en": "Leverage High Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_Incline_Chest_Press",
+  "name_en": "Leverage Incline Chest Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_Iso_Row",
+  "name_en": "Leverage Iso Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_Shoulder_Press",
+  "name_en": "Leverage Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Leverage_Shrug",
+  "name_en": "Leverage Shrug",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Low_Cable_Crossover",
+  "name_en": "Low Cable Crossover",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Low_Cable_Triceps_Extension",
+  "name_en": "Low Cable Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Low_Pulley_Row_To_Neck",
+  "name_en": "Low Pulley Row To Neck",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Lying_Cable_Curl",
+  "name_en": "Lying Cable Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_Cambered_Barbell_Row",
+  "name_en": "Lying Cambered Barbell Row",
+  "muscle_group_id": "back",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_Close-Grip_Bar_Curl_On_High_Pulley",
+  "name_en": "Lying Close-Grip Bar Curl On High Pulley",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+  "name_en": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+  "name_en": "Lying Close-Grip Barbell Triceps Press To Chin",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Lying_Dumbbell_Tricep_Extension",
+  "name_en": "Lying Dumbbell Tricep Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Lying_High_Bench_Barbell_Curl",
+  "name_en": "Lying High Bench Barbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Lying_Machine_Squat",
+  "name_en": "Lying Machine Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Lying_One-Arm_Lateral_Raise",
+  "name_en": "Lying One-Arm Lateral Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_Rear_Delt_Raise",
+  "name_en": "Lying Rear Delt Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_Supine_Dumbbell_Curl",
+  "name_en": "Lying Supine Dumbbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_T-Bar_Row",
+  "name_en": "Lying T-Bar Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Lying_Triceps_Press",
+  "name_en": "Lying Triceps Press",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Machine_Bicep_Curl",
+  "name_en": "Machine Bicep Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Machine_Preacher_Curls",
+  "name_en": "Machine Preacher Curls",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Machine_Triceps_Extension",
+  "name_en": "Machine Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Middle_Back_Shrug",
+  "name_en": "Middle Back Shrug",
+  "muscle_group_id": "back",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Narrow_Stance_Hack_Squats",
+  "name_en": "Narrow Stance Hack Squats",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Narrow_Stance_Leg_Press",
+  "name_en": "Narrow Stance Leg Press",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Narrow_Stance_Squats",
+  "name_en": "Narrow Stance Squats",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Oblique_Crunches",
+  "name_en": "Oblique Crunches",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Oblique_Crunches_-_On_The_Floor",
+  "name_en": "Oblique Crunches - On The Floor",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One-Arm_Flat_Bench_Dumbbell_Flye",
+  "name_en": "One-Arm Flat Bench Dumbbell Flye",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One-Arm_High-Pulley_Cable_Side_Bends",
+  "name_en": "One-Arm High-Pulley Cable Side Bends",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One-Arm_Incline_Lateral_Raise",
+  "name_en": "One-Arm Incline Lateral Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One-Arm_Long_Bar_Row",
+  "name_en": "One-Arm Long Bar Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "One-Arm_Side_Laterals",
+  "name_en": "One-Arm Side Laterals",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One-Legged_Cable_Kickback",
+  "name_en": "One-Legged Cable Kickback",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One_Arm_Dumbbell_Bench_Press",
+  "name_en": "One Arm Dumbbell Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One_Arm_Dumbbell_Preacher_Curl",
+  "name_en": "One Arm Dumbbell Preacher Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One_Arm_Floor_Press",
+  "name_en": "One Arm Floor Press",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One_Arm_Lat_Pulldown",
+  "name_en": "One Arm Lat Pulldown",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One_Arm_Pronated_Dumbbell_Triceps_Extension",
+  "name_en": "One Arm Pronated Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+  "name_en": "One Arm Supinated Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Overhead_Cable_Curl",
+  "name_en": "Overhead Cable Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Pallof_Press",
+  "name_en": "Pallof Press",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Pallof_Press_With_Rotation",
+  "name_en": "Pallof Press With Rotation",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Plank",
+  "name_en": "Plank",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Plie_Dumbbell_Squat",
+  "name_en": "Plie Dumbbell Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Power_Partials",
+  "name_en": "Power Partials",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Preacher_Hammer_Dumbbell_Curl",
+  "name_en": "Preacher Hammer Dumbbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Push_Up_to_Side_Plank",
+  "name_en": "Push Up to Side Plank",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Reverse_Barbell_Curl",
+  "name_en": "Reverse Barbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Reverse_Barbell_Preacher_Curls",
+  "name_en": "Reverse Barbell Preacher Curls",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Reverse_Cable_Curl",
+  "name_en": "Reverse Cable Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Reverse_Crunch",
+  "name_en": "Reverse Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Reverse_Flyes",
+  "name_en": "Reverse Flyes",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Reverse_Flyes_With_External_Rotation",
+  "name_en": "Reverse Flyes With External Rotation",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Reverse_Grip_Bent-Over_Rows",
+  "name_en": "Reverse Grip Bent-Over Rows",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Reverse_Grip_Triceps_Pushdown",
+  "name_en": "Reverse Grip Triceps Pushdown",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Reverse_Hyperextension",
+  "name_en": "Reverse Hyperextension",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Reverse_Triceps_Bench_Press",
+  "name_en": "Reverse Triceps Bench Press",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Rocking_Standing_Calf_Raise",
+  "name_en": "Rocking Standing Calf Raise",
+  "muscle_group_id": "calves",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Barbell_Military_Press",
+  "name_en": "Seated Barbell Military Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+  "name_en": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Bent-Over_Rear_Delt_Raise",
+  "name_en": "Seated Bent-Over Rear Delt Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "name_en": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Cable_Shoulder_Press",
+  "name_en": "Seated Cable Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Close-Grip_Concentration_Barbell_Curl",
+  "name_en": "Seated Close-Grip Concentration Barbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Seated_Dumbbell_Curl",
+  "name_en": "Seated Dumbbell Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Dumbbell_Inner_Biceps_Curl",
+  "name_en": "Seated Dumbbell Inner Biceps Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_One-arm_Cable_Pulley_Rows",
+  "name_en": "Seated One-arm Cable Pulley Rows",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Side_Lateral_Raise",
+  "name_en": "Seated Side Lateral Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Seated_Triceps_Press",
+  "name_en": "Seated Triceps Press",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "See-Saw_Press_Alternating_Side_Press",
+  "name_en": "See-Saw Press (Alternating Side Press)",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Shotgun_Row",
+  "name_en": "Shotgun Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Side_Laterals_to_Front_Raise",
+  "name_en": "Side Laterals to Front Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Single-Arm_Cable_Crossover",
+  "name_en": "Single-Arm Cable Crossover",
+  "muscle_group_id": "chest",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Single-Arm_Linear_Jammer",
+  "name_en": "Single-Arm Linear Jammer",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Single-Leg_Leg_Extension",
+  "name_en": "Single-Leg Leg Extension",
+  "muscle_group_id": "quads",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Single_Dumbbell_Raise",
+  "name_en": "Single Dumbbell Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Sit-Up",
+  "name_en": "Sit-Up",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Smith_Incline_Shoulder_Raise",
+  "name_en": "Smith Incline Shoulder Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Behind_the_Back_Shrug",
+  "name_en": "Smith Machine Behind the Back Shrug",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Smith_Machine_Bench_Press",
+  "name_en": "Smith Machine Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Bent_Over_Row",
+  "name_en": "Smith Machine Bent Over Row",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Smith_Machine_Calf_Raise",
+  "name_en": "Smith Machine Calf Raise",
+  "muscle_group_id": "calves",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Close-Grip_Bench_Press",
+  "name_en": "Smith Machine Close-Grip Bench Press",
+  "muscle_group_id": "triceps",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Hip_Raise",
+  "name_en": "Smith Machine Hip Raise",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Incline_Bench_Press",
+  "name_en": "Smith Machine Incline Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Leg_Press",
+  "name_en": "Smith Machine Leg Press",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_One-Arm_Upright_Row",
+  "name_en": "Smith Machine One-Arm Upright Row",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Smith_Machine_Overhead_Shoulder_Press",
+  "name_en": "Smith Machine Overhead Shoulder Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Smith_Machine_Reverse_Calf_Raises",
+  "name_en": "Smith Machine Reverse Calf Raises",
+  "muscle_group_id": "calves",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Smith_Machine_Squat",
+  "name_en": "Smith Machine Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Smith_Machine_Stiff-Legged_Deadlift",
+  "name_en": "Smith Machine Stiff-Legged Deadlift",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Smith_Single-Leg_Split_Squat",
+  "name_en": "Smith Single-Leg Split Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Spider_Curl",
+  "name_en": "Spider Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Split_Squat_with_Dumbbells",
+  "name_en": "Split Squat with Dumbbells",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Standing_Alternating_Dumbbell_Press",
+  "name_en": "Standing Alternating Dumbbell Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+  "name_en": "Standing Bent-Over One-Arm Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "name_en": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Biceps_Cable_Curl",
+  "name_en": "Standing Biceps Cable Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Bradford_Press",
+  "name_en": "Standing Bradford Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Standing_Cable_Chest_Press",
+  "name_en": "Standing Cable Chest Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Cable_Lift",
+  "name_en": "Standing Cable Lift",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Cable_Wood_Chop",
+  "name_en": "Standing Cable Wood Chop",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Calf_Raises",
+  "name_en": "Standing Calf Raises",
+  "muscle_group_id": "calves",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Concentration_Curl",
+  "name_en": "Standing Concentration Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Dumbbell_Reverse_Curl",
+  "name_en": "Standing Dumbbell Reverse Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+  "name_en": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Standing_Dumbbell_Triceps_Extension",
+  "name_en": "Standing Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Dumbbell_Upright_Row",
+  "name_en": "Standing Dumbbell Upright Row",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Standing_Front_Barbell_Raise_Over_Head",
+  "name_en": "Standing Front Barbell Raise Over Head",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Standing_Inner-Biceps_Curl",
+  "name_en": "Standing Inner-Biceps Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Leg_Curl",
+  "name_en": "Standing Leg Curl",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "isolation",
+  "equipment": "machine",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Low-Pulley_Deltoid_Raise",
+  "name_en": "Standing Low-Pulley Deltoid Raise",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Low-Pulley_One-Arm_Triceps_Extension",
+  "name_en": "Standing Low-Pulley One-Arm Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Military_Press",
+  "name_en": "Standing Military Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Standing_One-Arm_Cable_Curl",
+  "name_en": "Standing One-Arm Cable Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench",
+  "name_en": "Standing One-Arm Dumbbell Curl Over Incline Bench",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_One-Arm_Dumbbell_Triceps_Extension",
+  "name_en": "Standing One-Arm Dumbbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Overhead_Barbell_Triceps_Extension",
+  "name_en": "Standing Overhead Barbell Triceps Extension",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": true,
+  "elbow_wrist_risk": true
+ },
+ {
+  "source_id": "Standing_Palm-In_One-Arm_Dumbbell_Press",
+  "name_en": "Standing Palm-In One-Arm Dumbbell Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Palms-In_Dumbbell_Press",
+  "name_en": "Standing Palms-In Dumbbell Press",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Standing_Rope_Crunch",
+  "name_en": "Standing Rope Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Step-up_with_Knee_Raise",
+  "name_en": "Step-up with Knee Raise",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "knee_risk": true
+ },
+ {
+  "source_id": "Stiff-Legged_Barbell_Deadlift",
+  "name_en": "Stiff-Legged Barbell Deadlift",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Stiff-Legged_Dumbbell_Deadlift",
+  "name_en": "Stiff-Legged Dumbbell Deadlift",
+  "muscle_group_id": "hamstrings_glutes",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Straight-Arm_Dumbbell_Pullover",
+  "name_en": "Straight-Arm Dumbbell Pullover",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Straight_Bar_Bench_Mid_Rows",
+  "name_en": "Straight Bar Bench Mid Rows",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Straight_Raises_on_Incline_Bench",
+  "name_en": "Straight Raises on Incline Bench",
+  "muscle_group_id": "shoulders",
+  "type": "isolation",
+  "equipment": "barbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Tate_Press",
+  "name_en": "Tate Press",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Triceps_Pushdown_-_V-Bar_Attachment",
+  "name_en": "Triceps Pushdown - V-Bar Attachment",
+  "muscle_group_id": "triceps",
+  "type": "isolation",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Tuck_Crunch",
+  "name_en": "Tuck Crunch",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Two-Arm_Dumbbell_Preacher_Curl",
+  "name_en": "Two-Arm Dumbbell Preacher Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Underhand_Cable_Pulldowns",
+  "name_en": "Underhand Cable Pulldowns",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Upright_Cable_Row",
+  "name_en": "Upright Cable Row",
+  "muscle_group_id": "shoulders",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "V-Bar_Pulldown",
+  "name_en": "V-Bar Pulldown",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Wide-Grip_Barbell_Bench_Press",
+  "name_en": "Wide-Grip Barbell Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Wide-Grip_Decline_Barbell_Bench_Press",
+  "name_en": "Wide-Grip Decline Barbell Bench Press",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Wide-Grip_Decline_Barbell_Pullover",
+  "name_en": "Wide-Grip Decline Barbell Pullover",
+  "muscle_group_id": "chest",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Wide-Grip_Lat_Pulldown",
+  "name_en": "Wide-Grip Lat Pulldown",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "beginner",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Wide-Grip_Pulldown_Behind_The_Neck",
+  "name_en": "Wide-Grip Pulldown Behind The Neck",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "cable",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Wide-Grip_Rear_Pull-Up",
+  "name_en": "Wide-Grip Rear Pull-Up",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "intermediate",
+  "shoulder_risk": true
+ },
+ {
+  "source_id": "Wide_Stance_Barbell_Squat",
+  "name_en": "Wide Stance Barbell Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "knee_risk": true,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Zottman_Curl",
+  "name_en": "Zottman Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Zottman_Preacher_Curl",
+  "name_en": "Zottman Preacher Curl",
+  "muscle_group_id": "biceps",
+  "type": "isolation",
+  "equipment": "dumbbell",
+  "level": "intermediate",
+  "shoulder_risk": false
+ },
+ {
+  "source_id": "Front_Barbell_Squat",
+  "name_en": "Front Barbell Squat",
+  "muscle_group_id": "quads",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "expert",
+  "shoulder_risk": true,
+  "knee_risk": true,
+  "lower_back_risk": true,
+  "curated_set": "strength"
+ },
+ {
+  "source_id": "Hanging_Leg_Raise",
+  "name_en": "Hanging Leg Raise",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "expert",
+  "shoulder_risk": true,
+  "lower_back_risk": true,
+  "curated_set": "strength"
+ },
+ {
+  "source_id": "Barbell_Ab_Rollout_-_On_Knees",
+  "name_en": "Barbell Ab Rollout - On Knees",
+  "muscle_group_id": "abs",
+  "type": "compound",
+  "equipment": "barbell",
+  "level": "expert",
+  "shoulder_risk": true,
+  "lower_back_risk": true,
+  "curated_set": "strength"
+ },
+ {
+  "source_id": "90_90_Hamstring",
+  "name_en": "90/90 Hamstring",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "30-45",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "All_Fours_Quad_Stretch",
+  "name_en": "All Fours Quad Stretch",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "30-45",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Front_Leg_Raises",
+  "name_en": "Front Leg Raises",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Groiners",
+  "name_en": "Groiners",
+  "muscle_group_id": "warmup",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "intermediate",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "30-45",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Hip_Circles_prone",
+  "name_en": "Hip Circles (prone)",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 15
+ },
+ {
+  "source_id": "Inchworm",
+  "name_en": "Inchworm",
+  "muscle_group_id": "warmup",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "30-45",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Knee_Circles",
+  "name_en": "Knee Circles",
+  "muscle_group_id": "warmup",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 15
+ },
+ {
+  "source_id": "Lower_Back_Curl",
+  "name_en": "Lower Back Curl",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 20,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Rear_Leg_Raises",
+  "name_en": "Rear Leg Raises",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Scissor_Kick",
+  "name_en": "Scissor Kick",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "30-45",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Side_Leg_Raises",
+  "name_en": "Side Leg Raises",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Standing_Hip_Circles",
+  "name_en": "Standing Hip Circles",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 15
+ },
+ {
+  "source_id": "Stomach_Vacuum",
+  "name_en": "Stomach Vacuum",
+  "muscle_group_id": "abs",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "15-20",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Superman",
+  "name_en": "Superman",
+  "muscle_group_id": "back",
+  "type": "compound",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 20,
+  "lower_back_risk": true
+ },
+ {
+  "source_id": "Toe_Touchers",
+  "name_en": "Toe Touchers",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "30-45",
+  "rest_seconds": 20
+ },
+ {
+  "source_id": "Wrist_Circles",
+  "name_en": "Wrist Circles",
+  "muscle_group_id": "warmup",
+  "type": "isolation",
+  "equipment": "bodyweight",
+  "level": "beginner",
+  "shoulder_risk": false,
+  "curated_set": "mobility",
+  "measure": "seconds",
+  "rep_range": "20-30",
+  "rest_seconds": 15,
+  "elbow_wrist_risk": true
+ }
+]

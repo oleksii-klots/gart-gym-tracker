@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" data-i18n-content="meta.description" content="Adaptive strength workout generator &amp; session log — with an optional AI coach.">
+  <title data-i18n="meta.title">GART: Gym Tracker &amp; Coach — Smart Offline Strength Workouts</title>
+  <link rel="canonical" href="{{PUBLIC_SITE_URL}}/">
+  <meta property="og:url" content="{{PUBLIC_SITE_URL}}/">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top">
+        <img class="brand__logo" src="./assets/logo.png" alt="" width="34" height="34" decoding="async">
+        <span class="brand__name" data-i18n="brand.name">GART</span>
+        <svg class="brand-ecg" viewBox="0 0 28 14" width="26" height="14" aria-hidden="true" focusable="false"><path d="M1 8 H6 L8 3 L11 12 L13 6 L15 8 H27"/></svg>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria="nav.aria">
+        <a class="site-nav__link" href="#guide" data-i18n="nav.features">Features</a>
+        <a class="site-nav__link" href="#safety-demo" data-i18n="nav.safety">Joint Safety</a>
+        <a class="site-nav__link" href="#gallery" data-i18n="nav.gallery">Exercises</a>
+        <a class="site-nav__link" href="#install" data-i18n="nav.install">Install</a>
+      </nav>
+      <div class="site-header__actions">
+        <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+          <button type="button" class="lang-toggle__btn is-active" data-lang="en" aria-pressed="true"><span class="lang-toggle__flag" aria-hidden="true">🇬🇧</span><span>EN</span></button>
+          <button type="button" class="lang-toggle__btn" data-lang="uk" aria-pressed="false"><span class="lang-toggle__flag" aria-hidden="true">🇺🇦</span><span>UK</span></button>
+        </div>
+        <a class="btn btn--primary btn--compact js-open-app" href="./app/?lang=en" data-i18n="nav.openApp">🚀 Open App</a>
+        <button type="button" class="site-menu-btn" id="site-menu-btn" aria-haspopup="dialog" aria-controls="site-sheet" aria-expanded="false" aria-label="Open menu" data-i18n-aria="menu.triggerAria">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="top">
+    <!-- Hero + Interactive Phone Showcase -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <div class="hero__eyebrow">
+          <span class="pill-badge" data-i18n="hero.badge">Free · Works Offline · No Account</span>
+        </div>
+        <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Smart strength workouts that protect your joints.</h1>
+        <p class="brand-acronym" data-brand-acronym>GART — <strong>G</strong>ym · <strong>A</strong>daptive · <strong>R</strong>outine · <strong>T</strong>racker</p>
+        <p class="hero__lead" data-i18n="hero.lead">Adaptive strength workout generator &amp; session log — with an optional AI coach. 365+ exercises with form photos, built-in rest timers, and 100% private offline storage on your phone.</p>
+        <div class="hero__actions">
+          <a id="open-app" data-open-app class="btn btn--primary btn--lg js-open-app" href="./app/?lang=en" data-i18n="hero.openApp">🚀 Open App</a>
+          <a class="btn btn--ghost btn--lg" href="#install" data-i18n="hero.installCta">📱 Install on Phone</a>
+        </div>
+        <div class="hero__stats" role="list">
+          <div class="stat-pill" role="listitem">
+            <strong class="stat-pill__num">365+</strong>
+            <span class="stat-pill__label" data-i18n="stats.exercises">Exercises</span>
+          </div>
+          <div class="stat-pill" role="listitem">
+            <strong class="stat-pill__num">4</strong>
+            <span class="stat-pill__label" data-i18n="stats.zones">Joint Zones</span>
+          </div>
+          <div class="stat-pill" role="listitem">
+            <strong class="stat-pill__num">100%</strong>
+            <span class="stat-pill__label" data-i18n="stats.offline">Offline &amp; Private</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="phone-showcase">
+          <div class="phone-device">
+            <div class="phone-device__notch" aria-hidden="true"></div>
+            <div class="phone-device__screen">
+              <img id="showcase-img" class="phone-device__img" src="./assets/screens/en/workout.png" alt="GART workout generator screen" width="390" height="844" decoding="async">
+            </div>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="App screens" data-i18n-aria="showcase.aria">
+            <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-screen="workout" data-i18n="showcase.tabWorkout">🏋️ Workout</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-screen="session" data-i18n="showcase.tabSession">✓ Session</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-screen="catalog" data-i18n="showcase.tabCatalog">📖 Catalog</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-screen="history" data-i18n="showcase.tabHistory">🕘 History</button>
+          </div>
+          <p id="showcase-caption" class="showcase-caption" data-i18n="showcase.capWorkout">Generate fresh workouts tailored to your split and today's joint limits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Bento Feature Highlights -->
+    <section class="site-section" id="guide" aria-labelledby="guide-title">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="features.kicker">Built for the gym floor</span>
+        <h2 class="section-title" id="guide-title" data-i18n="features.title">Everything you need between sets — nothing in your way</h2>
+      </div>
+      <div class="bento-grid">
+        <article class="bento-card bento-card--accent">
+          <span class="bento-card__icon" aria-hidden="true">✨</span>
+          <h3 data-i18n="guide.generate.title">Smart Rotation &amp; Templates</h3>
+          <p data-i18n="guide.generate.body">Builds balanced workouts with compound minimums and fresh rotation every session — use saved templates or build a quick Custom Day.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-card__icon" aria-hidden="true">🛡️</span>
+          <h3 data-i18n="guide.restrictions.title">4 Joint Safety Zones</h3>
+          <p data-i18n="guide.restrictions.body">Toggle Shoulder, Knee, Lower back, or Elbow/Wrist whenever something feels tight. Risky movements are filtered out automatically.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-card__icon" aria-hidden="true">⏱️</span>
+          <h3 data-i18n="guide.timers.title">Rest &amp; Workout Timers</h3>
+          <p data-i18n="guide.timers.body">One-tap rest countdowns with −15 s / +15 s adjusters plus a live session stopwatch that logs your duration when you finish.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-card__icon" aria-hidden="true">📖</span>
+          <h3 data-i18n="guide.catalog.title">365+ Exercises &amp; Form Steps</h3>
+          <p data-i18n="guide.catalog.body">Search by muscle, equipment, or level with start/end photos, step-by-step instructions, and room to add your own exercises.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-card__icon" aria-hidden="true">🤖</span>
+          <h3 data-i18n="guide.coach.title">Optional AI Coach</h3>
+          <p data-i18n="guide.coach.body">Want AI technique tips, safe swaps, or workout tweaks? Paste your own API key in Settings — or leave it off and train 100% offline.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-card__icon" aria-hidden="true">💾</span>
+          <h3 data-i18n="guide.backup.title">Private &amp; 1-Tap Backups</h3>
+          <p data-i18n="guide.backup.body">Your workouts stay on your phone with zero accounts. Export or import your complete backup file anytime in Settings.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Joint Safety Playground -->
+    <section class="site-section" id="safety-demo" aria-labelledby="safety-title">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="safety.kicker">Interactive preview</span>
+        <h2 class="section-title" id="safety-title" data-i18n="safety.title">Tap a sore joint. Watch your workout adapt.</h2>
+        <p class="section-sub"><span data-i18n="safety.sub">Try toggling any restriction below — risky lifts swap instantly to joint-friendly alternatives from the real library.</span><sup><a class="footnote-ref" href="#ai-disclaimer" data-i18n-aria="footer.aiDisclaimerLink" aria-label="Read the AI illustration disclaimer">*</a></sup></p>
+      </div>
+
+      <div class="safety-panel">
+        <div class="safety-toolbar">
+          <div class="zone-pills" role="group" aria-label="Joint restriction zones" data-i18n-aria="safety.zonesAria">
+            <button type="button" class="zone-pill" data-zone="shoulder" aria-pressed="false" data-i18n="safety.zone.shoulder">Shoulder</button>
+            <button type="button" class="zone-pill" data-zone="knee" aria-pressed="false" data-i18n="safety.zone.knee">Knee</button>
+            <button type="button" class="zone-pill" data-zone="lower_back" aria-pressed="false" data-i18n="safety.zone.lower_back">Lower back</button>
+            <button type="button" class="zone-pill" data-zone="elbow_wrist" aria-pressed="false" data-i18n="safety.zone.elbow_wrist">Elbow / wrist</button>
+          </div>
+          <p id="safety-status" class="safety-status" role="status" aria-live="polite" data-i18n="safety.statusNone">No restrictions active — showing standard lineup.</p>
+        </div>
+        <div id="safety-cards" class="safety-grid"></div>
+      </div>
+    </section>
+
+    <!-- Swipeable Exercise Photo Gallery -->
+    <section class="site-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="section-kicker" data-i18n="gallery.kicker">AI-generated watercolor illustrations</span>
+          <h2 class="section-title" id="gallery-title" data-i18n="gallery.title">Dual-frame form illustrations</h2>
+          <p class="section-sub"><span data-i18n="gallery.sub">Swipe through exercises and tap any card to flip between Start and End positions.</span><sup><a class="footnote-ref" href="#ai-disclaimer" data-i18n-aria="footer.aiDisclaimerLink" aria-label="Read the AI illustration disclaimer">*</a></sup></p>
+        </div>
+        <div class="gallery-arrows" aria-hidden="false">
+          <button type="button" class="icon-btn" id="gallery-prev" aria-label="Previous exercises" data-i18n-aria="gallery.prevAria">←</button>
+          <button type="button" class="icon-btn" id="gallery-next" aria-label="Next exercises" data-i18n-aria="gallery.nextAria">→</button>
+        </div>
+      </div>
+      <div id="gallery-track" class="gallery-track" tabindex="0"></div>
+    </section>
+
+    <!-- Interactive Install on Phone Switcher -->
+    <section class="site-section" id="install" aria-labelledby="install-title">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="install.kicker">No App Store needed</span>
+        <h2 class="section-title" id="install-title" data-i18n="install.title">Install on your phone in 10 seconds</h2>
+        <p class="section-sub" data-i18n="install.intro">Add GART to your Home Screen so it launches full-screen and works even in a basement gym with zero signal.</p>
+      </div>
+
+      <div class="install-card">
+        <div class="platform-switch" role="tablist" aria-label="Phone platform" data-i18n-aria="install.platformAria">
+          <button type="button" class="platform-switch__btn is-active" role="tab" aria-selected="true" data-platform="iphone" data-i18n="install.iphone.tab">🍎 iPhone (Safari)</button>
+          <button type="button" class="platform-switch__btn" role="tab" aria-selected="false" data-platform="android" data-i18n="install.android.tab">🤖 Android (Chrome)</button>
+        </div>
+
+        <div id="install-panel-iphone" class="install-panel" role="tabpanel">
+          <ol class="visual-steps">
+            <li class="visual-step">
+              <span class="visual-step__num">1</span>
+              <span class="visual-step__text" data-i18n="install.iphone.step1">Tap Open App below in Safari on your iPhone.</span>
+            </li>
+            <li class="visual-step">
+              <span class="visual-step__num">2</span>
+              <span class="visual-step__text" data-i18n="install.iphone.step2">Tap the Share button at the bottom of Safari and choose Add to Home Screen.</span>
+            </li>
+            <li class="visual-step">
+              <span class="visual-step__num">3</span>
+              <span class="visual-step__text" data-i18n="install.iphone.step3">Tap Add. Launching from your Home Screen icon keeps your saved workout history protected — Safari can clear ordinary tabs after a week, while an installed Home Screen app keeps its own storage.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div id="install-panel-android" class="install-panel" role="tabpanel" hidden>
+          <ol class="visual-steps">
+            <li class="visual-step">
+              <span class="visual-step__num">1</span>
+              <span class="visual-step__text" data-i18n="install.android.step1">Tap Open App below in Chrome on your Android phone.</span>
+            </li>
+            <li class="visual-step">
+              <span class="visual-step__num">2</span>
+              <span class="visual-step__text" data-i18n="install.android.step2">Open the browser menu (⋮) and tap Install app or Add to Home screen.</span>
+            </li>
+            <li class="visual-step">
+              <span class="visual-step__num">3</span>
+              <span class="visual-step__text" data-i18n="install.android.step3">Confirm Install. GART opens full-screen from your Home Screen and works offline anytime.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="install-card__cta">
+          <a class="btn btn--primary btn--lg js-open-app" href="./app/?lang=en" data-i18n="install.cta">🚀 Open App Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Technical Drawer (Hidden by Default!) -->
+    <section class="site-section site-section--compact" id="self-host" aria-labelledby="docker-title">
+      <details id="self-host-drawer" class="tech-drawer">
+        <summary class="tech-drawer__summary">
+          <span class="tech-drawer__heading">
+            <span class="tech-drawer__title" id="docker-title" data-i18n="docker.summaryTitle">🐳 Self-Host with Docker &amp; Data Transfer</span>
+            <span class="tech-drawer__subtitle" data-i18n="docker.summarySub">Optional — for homelabs, Docker users, and moving gym.db backups</span>
+          </span>
+          <span class="tech-drawer__chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="tech-drawer__body">
+          <p class="tech-drawer__intro" data-i18n="docker.intro">Prefer hosting on your own server or homelab? Run the same release image with Docker Compose on port 8099.</p>
+          <div class="code-card">
+            <div class="code-toolbar">
+              <span class="code-toolbar__title" data-i18n="docker.snippetTitle">docker-compose.yml</span>
+              <button type="button" id="copy-docker" class="btn btn--small" data-i18n="docker.copy" data-i18n-aria="docker.copyAria" aria-label="Copy docker-compose.yml snippet">📋 Copy</button>
+            </div>
+            <pre class="code-block"><code id="docker-snippet">services:
+  gym-tracker:
+    image: ghcr.io/oleksii-klots/gart-gym-tracker:{{GYM_VERSION}}
+    container_name: gym-tracker
+    restart: unless-stopped
+    ports:
+      - "8099:8099"
+    volumes:
+      - ./data:/data
+    environment:
+      GYM_DB_PATH: /data/gym.db</code></pre>
+            <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="tech-columns">
+            <div>
+              <h3 class="tech-subheading" data-i18n="docker.runTitle">Quick start</h3>
+              <ol class="tech-list">
+                <li data-i18n="docker.step1">Save the snippet above as docker-compose.yml in an empty folder.</li>
+                <li><span data-i18n="docker.step2">Create a data directory next to it and run</span> <code class="inline-code">docker compose up -d</code></li>
+                <li data-i18n="docker.step3">Open http://localhost:8099 in your browser.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="tech-subheading" data-i18n="docker.transferTitle">Move gym.db between Docker &amp; phone</h3>
+              <ul class="tech-list">
+                <li data-i18n="docker.transferDockerToPhone">Docker → phone: export gym.db in Settings → Backup &amp; Restore, then import that file inside the phone app.</li>
+                <li data-i18n="docker.transferPhoneToDocker">Phone → Docker: export gym.db from your phone, then import it in the Docker web UI (or replace ./data/gym.db while stopped).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div id="site-sheet-scrim" class="site-sheet-scrim is-closed" aria-hidden="true"></div>
+  <div id="site-sheet" class="site-sheet is-closed" role="dialog" aria-modal="true" aria-label="Site sections" data-i18n-aria="menu.sheetAria" aria-hidden="true" tabindex="-1">
+    <div class="site-sheet__head">
+      <span class="site-sheet__title" data-i18n="menu.sheetTitle">Menu</span>
+      <button type="button" class="site-sheet__close" id="site-sheet-close" aria-label="Close menu" data-i18n-aria="menu.closeAria"><span aria-hidden="true">✕</span></button>
+    </div>
+    <nav class="site-sheet__nav" id="site-sheet-items" aria-label="Menu sections" data-i18n-aria="menu.navAria"></nav>
+    <div class="site-sheet__footer">
+      <div class="lang-toggle lang-toggle--compact" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+        <button type="button" class="lang-toggle__btn is-active" data-lang="en" aria-pressed="true"><span class="lang-toggle__flag" aria-hidden="true">🇬🇧</span><span>EN</span></button>
+        <button type="button" class="lang-toggle__btn" data-lang="uk" aria-pressed="false"><span class="lang-toggle__flag" aria-hidden="true">🇺🇦</span><span>UK</span></button>
+      </div>
+      <a href="https://github.com/oleksii-klots/gart-gym-tracker" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.github">GitHub</span><span aria-hidden="true"> ↗</span></a>
+      <a class="site-sheet__license" data-i18n="footer.license" href="https://github.com/oleksii-klots/gart-gym-tracker/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License.</a>
+      <span class="sheet-version" data-version="{{GYM_VERSION}}">{{GYM_VERSION}}</span>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__row">
+        <span class="site-footer__brand">
+          <img src="./assets/logo.png" alt="" width="22" height="22" decoding="async">
+          <strong data-i18n="brand.name">GART</strong>
+        </span>
+        <span class="version-tag" data-version="{{GYM_VERSION}}">{{GYM_VERSION}}</span>
+        <div class="lang-toggle lang-toggle--compact" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+          <button type="button" class="lang-toggle__btn is-active" data-lang="en" aria-pressed="true"><span class="lang-toggle__flag" aria-hidden="true">🇬🇧</span><span>EN</span></button>
+          <button type="button" class="lang-toggle__btn" data-lang="uk" aria-pressed="false"><span class="lang-toggle__flag" aria-hidden="true">🇺🇦</span><span>UK</span></button>
+        </div>
+        <a class="site-footer__legal" data-i18n="footer.license" href="https://github.com/oleksii-klots/gart-gym-tracker/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License.</a>
+        <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener noreferrer">free-exercise-db<span aria-hidden="true"> ↗</span></a>
+        <a href="https://github.com/oleksii-klots/gart-gym-tracker" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.github">GitHub</span><span aria-hidden="true"> ↗</span></a>
+      </div>
+      <p id="ai-disclaimer" class="site-footer__note" data-i18n="footer.aiDisclaimer">* Exercise illustrations are AI-generated and show an example of the movement (two key positions) — not guaranteed technique. The app's written instructions and your own form/coach take priority.</p>
+    </div>
+  </footer>
+</body>
+</html>

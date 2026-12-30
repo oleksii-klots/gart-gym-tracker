@@ -1,0 +1,13 @@
+# Trivy ignore list.
+#
+# Every entry line in this file MUST be preceded by these two comment
+# lines, in this order:
+#
+#   # reason: <why the finding is accepted>
+#   # review-by: YYYY-MM-DD
+#
+# Entries whose review date has passed must be re-reviewed or removed.
+
+# reason: Dockerfile runs as root because the app writes the bind-mounted ./data; a non-root USER belongs to the #157 deployment redesign
+# review-by: 2027-06-30
+DS-0002

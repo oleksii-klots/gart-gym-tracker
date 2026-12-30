@@ -1,0 +1,52 @@
+# Public export allowlist — repo-relative POSIX paths copied into the public repo.
+# A trailing / marks a directory subtree. Blank lines and # comments are ignored.
+# Excluded on purpose: openspec/changes/, data/, docker-compose.yml and the
+# private agent directory (only the MIT OpenSpec skills are kept).
+
+# GitHub Actions
+.github/
+
+# Project rules and public OpenSpec skills
+AGENTS.md
+.agents/skills/openspec-*/
+
+# Container build and dependency manifests
+Dockerfile
+.dockerignore
+.gitignore
+requirements.txt
+requirements-dev.txt
+pytest.ini
+
+# Tooling configuration and scanner exception files
+ruff.toml
+.trivyignore
+.gitleaks.toml
+
+# Documentation
+README.md
+README.uk.md
+docs/
+
+# Community, licence and editor files
+LICENSE
+THIRD_PARTY_NOTICES.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+CHANGELOG.md
+.editorconfig
+
+# OpenSpec published specs and config
+openspec/config.yaml
+openspec/specs/
+
+# Application, site, static PWA, tooling and tests
+backend/
+site/
+static/
+scripts/
+tests/
+
+# Cloudflare Workers config
+wrangler.json

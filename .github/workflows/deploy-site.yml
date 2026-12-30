@@ -1,0 +1,108 @@
+name: Deploy site (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Existing semver release tag to publish (vX.Y.Z)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site-${{ inputs.version }}
+
+jobs:
+  deploy-site:
+    name: Deploy static site (Cloudflare Workers)
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+      CF_WORKER_NAME: ${{ vars.CF_WORKER_NAME }}
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+    steps:
+      - name: Validate version input
+        run: |
+          if [[ ! "${VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::ERROR: input ${VERSION} is not a semver release tag vX.Y.Z"
+            exit 1
+          fi
+
+      - name: Check out default ref
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Verify release tag exists
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/${VERSION}^{commit}" >/dev/null; then
+            echo "::error::ERROR: release tag ${VERSION} does not exist in this repository"
+            exit 1
+          fi
+
+      - name: Check out release tag
+        run: git checkout --detach "refs/tags/${VERSION}"
+
+      - name: Check Cloudflare Workers secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=()
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            missing+=("CLOUDFLARE_API_TOKEN")
+          fi
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            missing+=("CLOUDFLARE_ACCOUNT_ID")
+          fi
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "ERROR: missing GitHub Actions repository secret(s): ${missing[*]}" >&2
+            echo "Add them in Settings -> Secrets and variables -> Actions (see docs/deployment.md)." >&2
+            exit 1
+          fi
+          echo "Cloudflare Workers secrets are configured (values not printed)."
+
+      - name: Check deployment variables
+        run: |
+          missing=()
+          if [ -z "${CF_WORKER_NAME:-}" ]; then
+            missing+=("CF_WORKER_NAME")
+          fi
+          if [ -z "${PUBLIC_SITE_URL:-}" ]; then
+            missing+=("PUBLIC_SITE_URL")
+          fi
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::ERROR: missing repository variable(s): ${missing[*]}"
+            echo "Add them in Settings -> Secrets and variables -> Actions -> Variables (see docs/deployment.md)." >&2
+            exit 1
+          fi
+          echo "Deployment variables are configured (values not printed)."
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build static site bundle
+        run: python scripts/build_static.py --version "$VERSION" --site-url "$PUBLIC_SITE_URL" --out dist/pages
+
+      - name: Patch Worker name from CF_WORKER_NAME
+        run: python scripts/patch_wrangler.py --name "${CF_WORKER_NAME}"
+
+      - name: Publish to Cloudflare Workers
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.175.0"
+          command: deploy

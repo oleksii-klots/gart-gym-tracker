@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Генератор силових тренувань і щоденник занять — із ШІ-тренером за бажанням." data-i18n-content="app.description">
+  <title>GART: Трекер і тренер</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/styles.css?v={{GYM_VERSION}}">
+</head>
+<body>
+  <!-- Startup splash for the local offline runtime only: app.js reveals it in
+       local mode and hides it once the worker is ready. In Docker mode it
+       stays hidden and never blocks the app. -->
+  <div id="offline-splash" class="splash" role="status" aria-live="polite" hidden>
+    <div class="splash__mark">
+      <img class="splash__logo" src="/static/icons/logo.png" alt="" width="76" height="76" decoding="async">
+    </div>
+    <h2 class="splash__title" data-i18n="app.title">GART</h2>
+    <div id="offline-splash-progress" class="splash__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+      <div id="offline-splash-bar" class="splash__bar" style="width: 10%"></div>
+    </div>
+    <div class="splash__meta">
+      <p id="offline-splash-status" class="splash__status" data-i18n="splash.loading">Завантаження…</p>
+      <span id="offline-splash-pct" class="splash__pct">10%</span>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="app-header__row">
+      <div class="app-header__brand">
+        <img class="app-header__logo" src="/static/icons/logo.png" alt="" width="32" height="32" decoding="async">
+        <h1 data-i18n="app.title">GART</h1>
+        <svg class="brand-ecg" viewBox="0 0 28 14" width="26" height="14" aria-hidden="true" focusable="false"><path d="M1 8 H6 L8 3 L11 12 L13 6 L15 8 H27"/></svg>
+      </div>
+      <div class="app-header__tools">
+        <span id="header-meta" class="pill pill--muted"></span>
+        <button id="app-menu-btn" class="app-menu-btn" type="button" aria-label="Меню" data-i18n-aria="menu.open" aria-haspopup="dialog" aria-controls="app-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="timer-dock" class="timer-dock" hidden>
+      <div class="timer-dock__inner">
+        <div id="workout-timer-dock" class="timer-dock__workout" role="timer" hidden>
+          <button id="btn-workout-dock-jump" class="timer-dock__jump" type="button"
+                  aria-label="Перейти до таймера тренування" data-i18n-aria="timer.jumpAria">
+            <span id="workout-timer-dock-dot" class="timer-dock__dot" aria-hidden="true"></span>
+            <span id="workout-timer-dock-elapsed" class="timer-dock__elapsed">00:00</span>
+            <span class="timer-dock__label" data-i18n="timer.dockLabel">Тренування</span>
+          </button>
+          <button id="btn-workout-dock-pause" class="chip" type="button" aria-pressed="false" data-i18n="btn.timerPause">⏸️ Пауза</button>
+        </div>
+        <div id="rest-timer" class="rest-timer" hidden>
+          <div class="rest-timer__top">
+            <span id="rest-timer-name" class="rest-timer__name"></span>
+            <span id="rest-timer-remaining" class="rest-timer__remaining">00:00</span>
+          </div>
+          <div id="rest-timer-running" class="rest-timer__actions">
+            <button class="chip" type="button" data-rest-adjust="-15" data-i18n="rest.minus15">−15 с</button>
+            <button class="chip" type="button" data-rest-adjust="15" data-i18n="rest.plus15">+15 с</button>
+            <button class="chip chip--danger" type="button" data-rest-stop data-i18n="btn.restStop">⏹ Стоп</button>
+          </div>
+          <div id="rest-timer-done" class="rest-timer__actions" hidden>
+            <span class="rest-timer__done-label" data-i18n="rest.done">Відпочинок завершено</span>
+            <button class="chip" type="button" data-rest-repeat data-i18n="btn.restRepeat">🔁 Повторити</button>
+            <button class="chip" type="button" data-rest-close data-i18n="btn.close">✕ Закрити</button>
+          </div>
+          <div class="rest-timer__progress" aria-hidden="true">
+            <div id="rest-timer-bar" class="rest-timer__bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Тренування (генерація) -->
+    <section id="view-workout" class="view" aria-labelledby="view-workout-title">
+      <div class="card">
+        <h2 id="view-workout-title" data-i18n="workout.generateTitle">Згенерувати тренування</h2>
+        <div class="workout-picker">
+          <label class="field" for="template-select">
+            <span data-i18n="workout.templateLabel">Тренування</span>
+            <select id="template-select" aria-label="Тренування" data-i18n-aria="workout.templateLabel"></select>
+          </label>
+        </div>
+        <p id="last-session-hint" class="last-session-hint muted" hidden></p>
+
+        <!-- «Свій день»: ad-hoc builder, one chip per muscle group -->
+        <div id="own-day" class="own-day" hidden>
+          <p class="muted" data-i18n="ownDay.hint">Виберіть групи м'язів. Кількість вправ у групі можна лишити «Авто».</p>
+          <div id="own-day-groups" class="chips chips--wrap" role="group" aria-label="Групи м'язів" data-i18n-aria="ownDay.groupsAria"></div>
+          <div id="own-day-counts" class="own-day__counts"></div>
+          <label class="field" for="own-day-name">
+            <span data-i18n="ownDay.nameLabel">Назва для збереження як шаблон</span>
+            <input id="own-day-name" type="text" maxlength="80" autocomplete="off"
+                   placeholder="Напр.: Верх тіла" data-i18n-placeholder="ownDay.namePlaceholder">
+          </label>
+          <button id="btn-save-template" class="btn btn--ghost btn--block" type="button" data-i18n="btn.saveTemplate">💾 Зберегти як шаблон</button>
+          <p id="own-day-empty" class="muted" data-i18n="ownDay.empty">Виберіть хоча б одну групу м'язів — без неї «Згенерувати» не працює.</p>
+        </div>
+
+        <!-- «Обмеження сьогодні»: one state row above «Згенерувати», saved on
+             every tap; the chips carry no glyph because they toggle state. -->
+        <div class="restrictions" id="restrictions-bar">
+          <p class="restrictions__label" id="restrictions-label" data-i18n="restrictions.label">Обмеження сьогодні</p>
+          <div id="restriction-chips" class="restrictions__chips" role="group"
+               aria-labelledby="restrictions-label"></div>
+          <p id="restrictions-none" class="restrictions__none muted" hidden data-i18n="restrictions.none">Обмежень немає</p>
+        </div>
+
+        <div class="row">
+          <button id="btn-generate" class="btn btn--primary btn--block" type="button" data-i18n="btn.generate">✨ Згенерувати</button>
+        </div>
+        <div id="steering" class="steering" hidden>
+          <label class="steering__label" for="steer-request" data-i18n="steering.label">Скоригувати тренування словами</label>
+          <input id="steer-request" class="steering__input" type="text" maxlength="500"
+                 autocomplete="off" placeholder="Напр.: сьогодні 30 хвилин, без штанги, праве плече трохи ниє"
+                 data-i18n-placeholder="steering.placeholder">
+          <button id="btn-steer" class="btn btn--ghost btn--small" type="button" data-i18n="btn.applySteer">🪄 Застосувати</button>
+        </div>
+      </div>
+
+      <div id="warnings" class="warnings" hidden></div>
+      <div id="workout-output"></div>
+      <div id="steer-notes" class="steer-notes warnings" hidden></div>
+      <section id="rationale" class="rationale" aria-labelledby="rationale-title" hidden>
+        <h3 id="rationale-title" data-i18n="rationale.title">Чому це сьогодні</h3>
+        <p id="rationale-text" class="rationale__text"></p>
+      </section>
+
+      <div id="workout-actions" class="sticky-actions" hidden>
+        <p class="draft-hint" data-i18n="draft.hint">Це чернетка: зміни збережуться лише після «Почати тренування».</p>
+        <div id="stale-banner" class="stale-banner" role="status" aria-live="polite" hidden>
+          <p id="stale-banner-text" class="stale-banner__text"></p>
+          <div class="stale-banner__actions">
+            <button id="btn-regenerate-stale" class="btn btn--ghost btn--small" type="button" data-i18n="btn.staleRegenerate">🔄 Перегенерувати</button>
+            <button id="btn-stale-close" class="btn btn--ghost btn--small" type="button" data-i18n="btn.close">✕ Закрити</button>
+          </div>
+        </div>
+        <div class="row">
+          <button id="btn-reset-draft" class="btn btn--ghost" type="button" data-i18n="btn.resetDraft">↩️ Скинути зміни</button>
+          <button id="btn-start-session" class="btn btn--primary" type="button" data-i18n="btn.startSession">🏋️ Почати тренування</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Активне тренування -->
+    <section id="view-session" class="view" hidden aria-labelledby="view-session-title">
+      <div class="card">
+        <div class="session-head">
+          <div>
+            <h2 id="view-session-title" data-i18n="session.title">Тренування</h2>
+            <p id="session-subtitle" class="muted"></p>
+          </div>
+          <span id="session-badge" class="pill" data-i18n="session.inProgress">у процесі</span>
+        </div>
+        <div class="progress"><div id="session-progress" class="progress__bar"></div></div>
+
+        <div class="row session-repeat">
+          <button id="btn-repeat-session" class="btn btn--ghost btn--small" type="button" hidden data-i18n="btn.repeatAsDraft">🔁 Повторити як чернетку</button>
+        </div>
+
+        <div class="metrics">
+          <label>
+            <span data-i18n="session.date">Дата</span>
+            <input type="date" id="session-date">
+          </label>
+          <label>
+            <span data-i18n="session.duration">Тривалість (хв)</span>
+            <input type="number" id="session-duration" inputmode="numeric" min="0" max="600" placeholder="60">
+          </label>
+          <label>
+            <span data-i18n="session.calories">Калорії (ккал)</span>
+            <input type="number" id="session-calories" inputmode="numeric" min="0" max="5000" placeholder="450">
+          </label>
+          <label>
+            <span data-i18n="session.weight">Вага (кг)</span>
+            <input type="number" id="session-weight" inputmode="decimal" step="0.1" min="0.1" max="999" placeholder="80.0">
+          </label>
+        </div>
+
+        <div id="workout-timer" class="workout-timer" role="timer" hidden>
+          <span id="workout-timer-elapsed" class="workout-timer__elapsed">00:00</span>
+          <div class="workout-timer__actions">
+            <button id="btn-workout-pause" class="chip" type="button" aria-pressed="false" data-i18n="btn.timerPause">⏸️ Пауза</button>
+            <button id="btn-workout-reset" class="chip" type="button" data-i18n="btn.timerReset">↺ Скинути</button>
+            <button id="btn-workout-record" class="btn btn--ghost btn--small" type="button">⏳ Записати (0 хв)</button>
+            <span id="workout-timer-saved" class="workout-timer__saved" hidden data-i18n="timer.saved">Записано</span>
+          </div>
+        </div>
+
+        <div id="session-feedback" class="feedback" hidden>
+          <span class="feedback__label" data-i18n="session.feedbackLabel">Як відчувалося тренування (необов'язково)</span>
+          <div class="feedback__ratings" role="group" aria-label="Оцінка складності тренування" data-i18n-aria="session.feedbackAria">
+            <button class="chip" type="button" data-feel-rating="1" aria-pressed="false" data-i18n="btn.feel1">😌 Легко</button>
+            <button class="chip" type="button" data-feel-rating="2" aria-pressed="false" data-i18n="btn.feel2">🙂 Нормально</button>
+            <button class="chip" type="button" data-feel-rating="3" aria-pressed="false" data-i18n="btn.feel3">😣 Важко</button>
+            <button class="chip" type="button" data-feel-rating="4" aria-pressed="false" data-i18n="btn.feel4">😫 Дуже важко</button>
+          </div>
+          <label class="feedback__check">
+            <input type="checkbox" id="session-discomfort"> <span data-i18n="session.discomfort">Дискомфорт</span>
+          </label>
+          <div class="feedback__notes">
+            <label for="session-notes" data-i18n="session.notesLabel">Нотатка до тренування</label>
+            <textarea id="session-notes" rows="2" maxlength="1000" autocomplete="off"
+                      placeholder="Напр.: боліло переднє плече після жиму"
+                      data-i18n-placeholder="session.notesPlaceholder"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="session-output"></div>
+      <section id="session-debrief" class="debrief" aria-labelledby="debrief-title" hidden>
+        <h3 id="debrief-title" class="debrief__title" data-i18n="debrief.title">Підсумок тренування (AI)</h3>
+        <p class="muted" data-i18n="debrief.intro">AI прочитає це тренування разом з попередніми й пояснить, що показує втома. Нічого не змінюється автоматично.</p>
+        <button id="btn-debrief" class="btn btn--ghost btn--small" type="button" data-i18n="btn.debriefGet">📊 Отримати підсумок</button>
+        <p id="debrief-text" class="debrief__text" role="status" aria-live="polite"></p>
+      </section>
+      <section id="session-finish" class="session-finish" hidden>
+        <p class="session-finish__lead" data-i18n="session.finishLead">Усі вправи виконано. Запишіть підсумок і завершіть тренування.</p>
+        <button id="btn-finish-session" class="btn btn--primary btn--block" type="button" data-i18n="btn.finishSession">✅ Завершити</button>
+      </section>
+    </section>
+
+    <!-- Каталог вправ -->
+    <section id="view-catalog" class="view" hidden aria-labelledby="view-catalog-title">
+      <div class="card">
+        <div class="session-head">
+          <h2 id="view-catalog-title" data-i18n="catalog.title">Каталог вправ</h2>
+          <span id="catalog-count" class="pill pill--muted"></span>
+        </div>
+        <div class="catalog-actions">
+          <button id="btn-catalog-create" class="btn btn--primary btn--small" type="button"
+                  data-i18n="btn.catalogAdd">➕ Додати вправу</button>
+          <button id="catalog-inactive-toggle" class="chip" type="button" aria-pressed="false"
+                  aria-controls="catalog-list" data-i18n="btn.catalogShowInactive">👁️ Показати вимкнені</button>
+        </div>
+        <div class="catalog-search-row">
+          <input id="catalog-search" class="picker__search" type="search" autocomplete="off"
+                 placeholder="Пошук за назвою…" aria-label="Пошук вправи за назвою"
+                 data-i18n-placeholder="catalog.searchPlaceholder" data-i18n-aria="catalog.searchAria">
+          <button id="catalog-search-ai" class="btn btn--ghost btn--small catalog-search-row__ai"
+                  type="button" hidden data-i18n="btn.catalogAiSearch">🤖 AI-пошук</button>
+        </div>
+        <div id="catalog-groups" class="chips" role="group" aria-label="Група м'язів" data-i18n-aria="catalog.groupsAria"></div>
+        <div class="catalog-filters">
+          <label>
+            <span data-i18n="catalog.equipmentLabel">Обладнання</span>
+            <select id="catalog-equipment">
+              <option value="" data-i18n="catalog.all">Усі</option>
+              <option value="barbell" data-i18n="equipment.barbell">Штанга</option>
+              <option value="dumbbell" data-i18n="equipment.dumbbell">Гантелі</option>
+              <option value="machine" data-i18n="equipment.machine">Тренажер</option>
+              <option value="cable" data-i18n="equipment.cable">Блок</option>
+              <option value="bodyweight" data-i18n="equipment.bodyweight">Власна вага</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="catalog.levelLabel">Рівень</span>
+            <select id="catalog-level">
+              <option value="" data-i18n="catalog.all">Усі</option>
+              <option value="beginner" data-i18n="level.beginner">Початківець</option>
+              <option value="intermediate" data-i18n="level.intermediate">Середній</option>
+              <option value="expert" data-i18n="level.expert">Досвідчений</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted" data-i18n="catalog.riskNote">⚠ — зони ризику цієї вправи. Показані всі зони, незалежно від активних обмежень.</p>
+      </div>
+      <div id="catalog-intent-banner" class="catalog-intent" role="status" aria-live="polite" hidden>
+        <p id="catalog-intent-text" class="catalog-intent__text"></p>
+        <button id="btn-catalog-intent-reset" class="btn btn--ghost btn--small" type="button" data-i18n="btn.catalogReset">↩️ Скинути</button>
+      </div>
+      <div id="catalog-list" class="catalog-list"></div>
+      <p id="catalog-empty" class="empty" hidden data-i18n="catalog.empty">Нічого не знайдено за цими фільтрами.</p>
+    </section>
+
+    <!-- Окремий екран вправи -->
+    <section id="view-catalog-detail" class="view" hidden aria-label="Вправа" data-i18n-aria="catalog.detailAria">
+      <div class="card">
+        <button id="btn-catalog-back" class="btn btn--ghost btn--small" type="button" data-i18n="catalog.back">← Каталог</button>
+      </div>
+      <div id="catalog-detail"></div>
+    </section>
+
+    <!-- Нова вправа: окремий екран -->
+    <section id="view-catalog-create" class="view" hidden aria-labelledby="view-catalog-create-title">
+      <div class="card">
+        <button id="btn-catalog-create-back" class="btn btn--ghost btn--small" type="button" data-i18n="catalog.back">← Каталог</button>
+      </div>
+      <div class="card">
+        <h2 id="view-catalog-create-title" data-i18n="catalog.form.title">Нова вправа</h2>
+        <div id="catalog-create" class="catalog-create"></div>
+      </div>
+    </section>
+
+    <!-- Історія -->
+    <section id="view-history" class="view" hidden aria-labelledby="view-history-title">
+      <div class="card">
+        <div class="session-head">
+          <h2 id="view-history-title" data-i18n="history.title">Історія</h2>
+          <button id="btn-refresh-history" class="btn btn--ghost btn--small" type="button" data-i18n="btn.historyRefresh">🔄 Оновити</button>
+        </div>
+        <p class="muted" data-i18n="history.hint">Спочатку новіші. Торкніться тренування, щоб побачити деталі.</p>
+      </div>
+      <!-- Підсумок за період (#36): згорнутий за замовчуванням, вантажиться на вимогу -->
+      <section id="history-digest" class="card history-digest" aria-labelledby="history-digest-title">
+        <div class="history-digest__head">
+          <div class="history-digest__heading">
+            <h3 id="history-digest-title" data-i18n="digest.title">Підсумок за період</h3>
+            <p id="history-digest-range" class="history-digest__range muted" hidden></p>
+          </div>
+          <span id="history-digest-window" class="pill pill--muted"></span>
+        </div>
+        <div id="history-digest-controls" class="history-digest__controls"></div>
+        <div id="history-digest-body" class="history-digest__body" hidden></div>
+      </section>
+      <div id="history-output"></div>
+    </section>
+
+    <!-- Деталі тренування з історії: лише читання, у межах вкладки «Історія» -->
+    <section id="view-history-detail" class="view" hidden aria-label="Деталі тренування" data-i18n-aria="history.detailAria">
+      <div class="card">
+        <button id="btn-history-back" class="btn btn--ghost btn--small" type="button" data-i18n="history.back">← Історія</button>
+      </div>
+      <div id="history-detail"></div>
+    </section>
+
+    <!-- Шаблони: the one place template management lives -->
+    <section id="view-templates" class="view" hidden aria-labelledby="view-templates-title">
+      <div class="card">
+        <h2 id="view-templates-title" data-i18n="templates.title">Шаблони тренувань</h2>
+        <p class="muted" data-i18n="templates.hint">Порядок списку — це порядок циклу: наступне тренування бере шаблон, що йде за останнім.</p>
+        <div id="templates-list" class="templates-list"></div>
+        <button id="btn-new-template" class="btn btn--ghost btn--block" type="button" data-i18n="btn.newTemplate">➕ Новий шаблон</button>
+        <div id="template-editor" class="template-editor" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Основна навігація" data-i18n-aria="nav.main">
+    <button class="tabbar__btn is-active" data-view="workout" type="button">
+      <span class="tabbar__icon" aria-hidden="true">🏋</span><span data-i18n="tab.workout">Тренування</span>
+    </button>
+    <button class="tabbar__btn" data-view="session" type="button">
+      <span class="tabbar__icon" aria-hidden="true">✓</span><span data-i18n="tab.session">Заняття</span>
+    </button>
+    <button class="tabbar__btn" data-view="history" type="button">
+      <span class="tabbar__icon" aria-hidden="true">🕘</span><span data-i18n="tab.history">Історія</span>
+    </button>
+    <button class="tabbar__btn" data-view="catalog" type="button">
+      <span class="tabbar__icon" aria-hidden="true">📖</span><span data-i18n="tab.catalog">Каталог</span>
+    </button>
+    <button class="tabbar__btn" data-view="templates" type="button">
+      <span class="tabbar__icon" aria-hidden="true">🗂</span><span data-i18n="tab.templates">Шаблони</span>
+    </button>
+  </nav>
+
+  <!-- Local offline runtime only: dismissible "Add to Home Screen" tip. -->
+  <aside id="install-tip" class="install-tip" role="status" hidden>
+    <p id="install-tip-text" class="install-tip__text"></p>
+    <button id="btn-install-dismiss" class="btn btn--ghost btn--small" type="button" data-i18n="btn.installDismiss">✕ Закрити</button>
+  </aside>
+
+  <div id="update-banner" class="update-banner" role="status" aria-live="polite" hidden>
+    <span data-i18n="update.available">Доступна нова версія</span>
+    <button id="btn-update" class="btn btn--primary btn--small" type="button" data-i18n="btn.update">🔄 Оновити</button>
+  </div>
+
+  <div id="picker" class="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+    <div class="picker__panel">
+      <div class="picker__head">
+        <h2 id="picker-title" data-i18n="picker.title">Обрати вправу</h2>
+        <button id="btn-picker-close" class="btn btn--ghost btn--small" type="button" data-i18n="btn.close">✕ Закрити</button>
+      </div>
+      <p id="picker-subtitle" class="muted"></p>
+      <p id="picker-scope" class="picker__scope muted"></p>
+      <input id="picker-search" class="picker__search" type="search" autocomplete="off"
+             placeholder="Пошук за назвою…" aria-label="Пошук вправи за назвою"
+             data-i18n-placeholder="picker.searchPlaceholder" data-i18n-aria="picker.searchAria">
+      <p class="picker__legend" data-i18n="picker.legend">⚠ — ризик для зони. Вправи під активною зоною генератор не обирає; ви можете обрати їх вручну.</p>
+      <ul id="picker-list" class="picker__list"></ul>
+      <p id="picker-empty" class="empty" hidden data-i18n="picker.empty">Нічого не знайдено.</p>
+    </div>
+  </div>
+
+  <div id="start-confirm" class="confirm" role="dialog" aria-modal="true"
+       aria-labelledby="start-confirm-title" hidden>
+    <div class="confirm__panel">
+      <h2 id="start-confirm-title" class="confirm__title" data-i18n="startConfirm.title">Вправи під обмеженням</h2>
+      <p id="start-confirm-text" class="confirm__text"></p>
+      <div class="confirm__actions">
+        <button id="btn-start-confirm-cancel" class="btn btn--ghost" type="button" data-i18n="btn.startConfirmCancel">↩️ Скасувати</button>
+        <button id="btn-start-confirm-ok" class="btn btn--primary" type="button" data-i18n="btn.startConfirmOk">✅ Почати все одно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App menu: modal bottom sheet with the moved settings, AI coach and
+       backup panels, update/install actions, About and the footer carrying
+       version, live connection status and the only language switch. -->
+  <div id="app-menu" class="app-menu" hidden role="dialog" aria-modal="true" aria-labelledby="app-menu-title">
+    <div id="app-menu-scrim" class="app-menu__scrim"></div>
+    <section id="app-menu-sheet" class="app-menu__sheet" tabindex="-1">
+      <div class="app-menu__grabber" aria-hidden="true"></div>
+      <div class="app-menu__head">
+        <div id="app-menu-title" class="app-menu__brandline">
+          <img class="app-menu__logo" src="/static/icons/logo.png" alt="" width="24" height="24" decoding="async">
+          <strong>GART</strong>
+          <span class="app-menu__sub" data-i18n="menu.title">меню</span>
+        </div>
+        <button id="app-menu-close" class="app-menu__close" type="button" aria-label="Закрити" data-i18n-aria="menu.close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="app-menu__body">
+        <div id="app-menu-main" class="app-menu__list">
+          <button id="menu-row-training" class="app-menu__row" type="button" data-menu-panel="training">
+            <span class="app-menu__row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8v8M4 10v4M18 8v8M20 10v4M6 12h12"/></svg></span>
+            <span class="app-menu__row-txt">
+              <span class="app-menu__row-label" data-i18n="menu.training">Налаштування тренувань</span>
+              <span id="menu-training-hint" class="app-menu__row-hint">Середній · 3 вправи</span>
+            </span>
+            <span class="app-menu__row-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+          <button id="menu-row-ai" class="app-menu__row" type="button" data-menu-panel="ai" hidden>
+            <span class="app-menu__row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
+            <span class="app-menu__row-txt">
+              <span class="app-menu__row-label" data-i18n="menu.ai">AI-тренер</span>
+              <span id="menu-ai-hint" class="app-menu__row-hint">Вимкнено · власний API-ключ</span>
+            </span>
+            <span class="app-menu__row-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+          <button id="menu-row-backup" class="app-menu__row" type="button" data-menu-panel="backup">
+            <span class="app-menu__row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+            <span class="app-menu__row-txt">
+              <span class="app-menu__row-label" data-i18n="menu.backup">Резервна копія та відновлення</span>
+              <span class="app-menu__row-hint" data-i18n="menu.backupHint">Експорт та імпорт бази .db</span>
+            </span>
+            <span class="app-menu__row-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+          <button id="menu-row-updates" class="app-menu__row" type="button" data-menu-action="updates">
+            <span class="app-menu__row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
+            <span class="app-menu__row-txt">
+              <span class="app-menu__row-label" data-i18n="menu.updates">Перевірити оновлення</span>
+              <span id="menu-updates-hint" class="app-menu__row-hint" data-i18n="menu.updatesHint">Перевірити наявність нової версії</span>
+            </span>
+          </button>
+          <button id="menu-row-install" class="app-menu__row" type="button" data-menu-action="install" hidden>
+            <span class="app-menu__row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span>
+            <span class="app-menu__row-txt">
+              <span class="app-menu__row-label" data-i18n="menu.install">Встановити застосунок</span>
+              <span class="app-menu__row-hint" data-i18n="menu.installHint">Додати GART на головний екран</span>
+            </span>
+          </button>
+          <button id="menu-row-about" class="app-menu__row" type="button" data-menu-panel="about">
+            <span class="app-menu__row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg></span>
+            <span class="app-menu__row-txt">
+              <span class="app-menu__row-label" data-i18n="menu.about">Про GART</span>
+              <span class="app-menu__row-hint" data-i18n="menu.aboutHint">Довідка, джерела, ліцензія</span>
+            </span>
+            <span class="app-menu__row-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+        </div>
+
+        <section id="menu-panel-training" class="app-menu__panel" hidden>
+          <div class="app-menu__subhead">
+            <button id="menu-back-training" class="app-menu__back" type="button" aria-label="Назад" data-i18n-aria="menu.back">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <h2 class="app-menu__panel-title" data-i18n="menu.training">Налаштування тренувань</h2>
+          </div>
+          <div class="app-menu__panel-body">
+            <div class="settings__grid">
+              <label>
+                <span data-i18n="settings.maxLevel">Рівень складності</span>
+                <select id="set-max-level">
+                  <option value="beginner" data-i18n="level.beginner">Початківець</option>
+                  <option value="intermediate" selected data-i18n="level.intermediate">Середній</option>
+                  <option value="expert" data-i18n="level.expert">Досвідчений</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="settings.count">Вправ на групу</span>
+                <select id="set-count">
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="settings.compoundMin">Базових вправ на групу (мін.)</span>
+                <select id="set-compound-min">
+                  <option value="0">0</option>
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="settings.rotation">Вікно ротації (тренувань)</span>
+                <select id="set-rotation">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="settings.repeats">Дозволених повторів (за тренування)</span>
+                <select id="set-repeats">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                </select>
+              </label>
+            </div>
+            <button id="btn-save-settings" class="btn btn--ghost btn--block" type="button" data-i18n="btn.saveSettings">💾 Зберегти налаштування</button>
+          </div>
+        </section>
+
+        <section id="menu-panel-ai" class="app-menu__panel" hidden>
+          <div class="app-menu__subhead">
+            <button id="menu-back-ai" class="app-menu__back" type="button" aria-label="Назад" data-i18n-aria="menu.back">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <h2 class="app-menu__panel-title" data-i18n="menu.ai">AI-тренер</h2>
+          </div>
+          <div class="app-menu__panel-body">
+            <!-- Local offline runtime only: BYOK AI coach. Revealed by app.js in
+                 local mode; Docker mode renders no BYOK card or controls. -->
+            <section id="ai-byok-card" class="card ai-card" aria-labelledby="ai-byok-title" hidden>
+              <h3 id="ai-byok-title" data-i18n="ai.title">AI-тренер (власний ключ)</h3>
+              <p class="muted" data-i18n="ai.hint">Необов'язково. Вимкнено за замовчуванням. Ключ зберігається лише в цьому браузері й ніколи не записується в базу тренувань.</p>
+              <button id="btn-ai-toggle" class="chip" type="button" aria-expanded="false" aria-pressed="false"
+                      aria-controls="ai-byok-panel" data-i18n="btn.aiConfigure">⚙️ Налаштувати AI-тренера</button>
+              <div id="ai-byok-panel" class="ai-card__panel" hidden>
+                <label class="field" for="ai-provider">
+                  <span data-i18n="ai.provider">Назва провайдера</span>
+                  <input id="ai-provider" type="text" autocomplete="off"
+                         placeholder="Напр.: OpenAI" data-i18n-placeholder="ai.providerPlaceholder">
+                </label>
+                <label class="field" for="ai-base-url">
+                  <span data-i18n="ai.baseUrl">Базова адреса (Base URL)</span>
+                  <input id="ai-base-url" type="url" inputmode="url" autocomplete="off"
+                         placeholder="api.openai.com/v1" data-i18n-placeholder="ai.baseUrlPlaceholder">
+                </label>
+                <label class="field" for="ai-model">
+                  <span data-i18n="ai.model">Модель</span>
+                  <input id="ai-model" type="text" autocomplete="off"
+                         placeholder="Напр.: gpt-4o-mini" data-i18n-placeholder="ai.modelPlaceholder">
+                </label>
+                <label class="field" for="ai-api-key">
+                  <span data-i18n="ai.apiKey">API-ключ</span>
+                  <input id="ai-api-key" type="password" autocomplete="off" autocapitalize="off"
+                         spellcheck="false" placeholder="Ваш API-ключ" data-i18n-placeholder="ai.apiKeyPlaceholder">
+                </label>
+                <p class="ai-card__note muted" data-i18n="ai.corsNote">Деякі сторонні AI-сервіси блокують запити з браузера (CORS). Якщо запит не вдасться, тренер покаже явну помилку; решта застосунку працюватиме як звичайно.</p>
+                <p id="ai-byok-error" class="ai-card__error" role="alert" hidden></p>
+                <div class="ai-card__actions">
+                  <button id="btn-ai-save" class="btn btn--ghost btn--small" type="button" data-i18n="btn.aiSave">💾 Зберегти</button>
+                  <button id="btn-ai-clear" class="btn btn--ghost btn--small" type="button" data-i18n="btn.aiClear">🗑 Очистити</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="menu-panel-backup" class="app-menu__panel" hidden>
+          <div class="app-menu__subhead">
+            <button id="menu-back-backup" class="app-menu__back" type="button" aria-label="Назад" data-i18n-aria="menu.back">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <h2 class="app-menu__panel-title" data-i18n="menu.backup">Резервна копія та відновлення</h2>
+          </div>
+          <div class="app-menu__panel-body">
+            <!-- Backup & Restore: one-tap export, file-picker inspect preview,
+                 explicit confirmation before the atomic import. The preview is
+                 gated by `hidden` and its chip carries the pressed/open accent. -->
+            <section id="backup-card" class="card backup-card" aria-labelledby="backup-title">
+              <h3 id="backup-title" data-i18n="backup.title">Резервна копія та відновлення</h3>
+              <p class="muted" data-i18n="backup.hint">Завантажте повну копію бази даних або відновіть дані з файлу .db.</p>
+              <div class="backup__actions" role="group" aria-labelledby="backup-title">
+                <button id="btn-backup-export" class="chip backup__action" type="button" data-i18n="btn.backupExport">💾 Експортувати резервну копію</button>
+                <button id="btn-backup-import" class="chip backup__action" type="button" data-i18n="btn.backupImport" aria-expanded="false" aria-pressed="false" aria-controls="backup-preview">📥 Імпортувати резервну копію</button>
+              </div>
+              <input id="backup-file" type="file" accept=".db,application/x-sqlite3,application/octet-stream" hidden
+                     aria-label="Файл резервної копії" data-i18n-aria="backup.fileAria">
+              <p id="backup-error" class="backup__error" role="alert" hidden></p>
+              <div id="backup-preview" class="backup__preview" hidden>
+                <h3 class="backup__preview-title" data-i18n="backup.previewTitle">Підтвердження відновлення</h3>
+                <div id="backup-compare" class="backup__compare"></div>
+                <div class="backup__preview-actions">
+                  <button id="btn-backup-confirm" class="btn btn--primary btn--small" type="button" data-i18n="btn.backupConfirm">✅ Відновити копію</button>
+                  <button id="btn-backup-cancel" class="btn btn--ghost btn--small" type="button" data-i18n="btn.backupCancel">↩️ Скасувати</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="menu-panel-about" class="app-menu__panel" hidden>
+          <div class="app-menu__subhead">
+            <button id="menu-back-about" class="app-menu__back" type="button" aria-label="Назад" data-i18n-aria="menu.back">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <h2 class="app-menu__panel-title" data-i18n="menu.about">Про GART</h2>
+          </div>
+          <div id="about-body" class="app-menu__panel-body app-menu__about">
+            <p data-i18n="menu.aboutDesc">GART — адаптивний генератор силових тренувань і щоденник занять із опційним AI-тренером.</p>
+            <p data-i18n="menu.aboutPrivacy">Ваші тренування, шаблони й налаштування зберігаються лише на цьому пристрої: у локальній базі даних і сховищі цього браузера. Нічого не надсилається на сервер.</p>
+            <p data-i18n="menu.aboutOffline">Після завантаження чи встановлення застосунок працює офлайн; мережа потрібна лише опційному AI-тренеру.</p>
+            <ul class="app-menu__about-list">
+              <li data-i18n="menu.aboutLicense">Ліцензія: MIT License</li>
+              <li data-i18n="menu.aboutData">Дані вправ: free-exercise-db (Unlicense).</li>
+              <li><span data-i18n="menu.aboutSource">Вихідний код</span> <a class="app-menu__link" href="https://github.com/oleksii-klots/gart-gym-tracker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div id="app-menu-foot" class="app-menu__foot">
+        <span class="app-menu__ver">GART · <span id="app-version" class="app-menu__ver-value"></span></span>
+        <span id="app-menu-conn" class="app-menu__conn" role="status" aria-live="polite">
+          <span class="app-menu__conn-dot" aria-hidden="true"></span>
+          <span id="app-menu-conn-label" data-i18n="menu.online">Онлайн</span>
+        </span>
+        <div class="lang-toggle app-menu__lang" role="group" aria-label="Мова" data-i18n-aria="app.language">
+          <button class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button class="lang-toggle__btn is-active" type="button" data-lang="uk" aria-pressed="true">UK</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/static/timer.js?v={{GYM_VERSION}}" defer></script>
+  <script src="/static/draft.js?v={{GYM_VERSION}}" defer></script>
+  <script src="/static/i18n.js?v={{GYM_VERSION}}" defer></script>
+  <script src="/static/build-info.js?v={{GYM_VERSION}}" defer></script>
+  <script src="/static/app.js?v={{GYM_VERSION}}" defer></script>
+</body>
+</html>

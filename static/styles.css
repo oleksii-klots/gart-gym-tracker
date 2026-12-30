@@ -1,0 +1,3191 @@
+:root {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-2: #1b2740;
+  --border: #263450;
+  --text: #e8eefb;
+  --muted: #93a4c1;
+  --accent: #22d3ee;
+  --accent-strong: #06b6d4;
+  --good: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --radius: 14px;
+  --tabbar-h: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h1 { font-size: 1.15rem; }
+h2 { font-size: 1.05rem; }
+h3 { font-size: 0.95rem; }
+
+.muted { color: var(--muted); font-size: 0.85rem; margin: 6px 0 0; }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 17, 32, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+}
+
+.app-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-header__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: cover;
+}
+
+/* The brand title shrinks before the app-menu trigger: at 390 px the row keeps
+ * the logo, a one-line brand, the header meta pill and the menu button. */
+.app-header__brand h1 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Decorative accent line beside the wordmark (mirrors the public site). The
+ * negative margin cancels most of the parent's 10 px gap so it hugs GART, and
+ * `flex: 0 0 26px` keeps it visible when the heading ellipsizes. */
+.brand-ecg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 14px;
+  margin-left: -6px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.brand-ecg path {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 44;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.45));
+  animation: brand-ecg-draw 2.6s ease-in-out infinite;
+}
+
+@keyframes brand-ecg-draw {
+  0% { stroke-dashoffset: 44; }
+  55% { stroke-dashoffset: 0; }
+  85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 44; }
+}
+
+.app-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* Compact 1-tap EN | UK language switch (a state switch: no emoji glyph). */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.lang-toggle__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 4px 7px;
+  min-height: 26px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-toggle__btn.is-active {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--accent);
+}
+
+/* App-menu trigger: replaces the header language switch. The open state is
+ * ARIA (`aria-expanded="true"`) plus the accent fill and border. */
+.app-menu-btn {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.app-menu-btn svg { display: block; }
+
+.app-menu-btn[aria-expanded="true"] {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--accent);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 12px 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.pill--muted { background: var(--surface-2); color: var(--muted); }
+.pill--good { background: rgba(52, 211, 153, 0.16); color: var(--good); }
+
+/* The workout picker: one `<select>` — «🧩 Свій день» is one of its options,
+ * so there is no second row and nothing to press. `minmax(0, 1fr)` on a grid
+ * column is what keeps the control inside the card — a flex item would take its
+ * content width and push the page sideways at 390 px. Nothing here scrolls. */
+.workout-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+  min-width: 0;
+}
+
+/* One labelled single-line text field: the ad-hoc name field and the template
+ * editor's name field are the same control, so they are one class. */
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.field input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+  min-height: 42px;
+  width: 100%;
+}
+
+/* «Свій день» builder. It carries an author `display`, so it needs the
+ * companion `[hidden]` rule — without it the `hidden` attribute loses to the
+ * author display and the builder never closes. */
+.own-day {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.own-day[hidden] { display: none; }
+
+.own-day__counts { display: grid; gap: 8px; }
+
+.own-day__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.own-day__name { font-size: 0.85rem; font-weight: 600; }
+
+.own-day__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.own-day__count select { width: auto; min-width: 96px; }
+
+.own-day__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.templates-list { display: grid; gap: 10px; margin: 12px 0; }
+
+.template-row {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.template-row__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Two columns, so four actions never wrap into a ragged row on a phone. */
+.template-row__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.template-editor {
+  display: grid;
+  gap: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.template-editor[hidden] { display: none; }
+
+.template-editor__actions { display: flex; gap: 8px; }
+.template-editor__actions .btn { flex: 1 1 0; }
+
+/* The builder and the editor wrap their group chips: nine of them never fit one
+ * line at 390 px, and the count selectors already stack below. Two classes so
+ * this beats the `.chips` scroller regardless of declaration order. */
+.chips.chips--wrap { flex-wrap: wrap; overflow-x: visible; }
+
+/* One-line continuity hint under the day tabs (issue #40). It carries an author
+ * `display`, so the companion rule below is what actually hides it — the UA
+ * `[hidden]` rule loses to an author display (the v0.1.14 lesson). */
+.last-session-hint {
+  display: block;
+  margin: -2px 0 12px;
+  font-size: 0.78rem;
+}
+
+.last-session-hint[hidden] { display: none; }
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.switch input { width: 20px; height: 20px; accent-color: var(--accent-strong); }
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.06s ease, opacity 0.15s ease;
+  min-height: 46px;
+}
+
+.btn:active { transform: scale(0.985); }
+.btn--primary { background: var(--accent); color: #06202a; }
+.btn--ghost { background: transparent; border-color: var(--border); color: var(--text); }
+.btn--small { padding: 8px 12px; min-height: 36px; font-size: 0.8rem; }
+.btn--danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn--danger:hover { background: var(--danger); color: #fff; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.row { display: flex; gap: 8px; }
+
+.settings__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.settings__grid label,
+.metrics label,
+.catalog-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Settings labels differ in length and may wrap to two lines; pack each cell's
+   content to the bottom so every select starts on the same line with the same
+   gap to its label on desktop (4 columns) and within each row on mobile. */
+.settings__grid label {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: end;
+}
+
+/* Local offline runtime shell: startup splash (revealed only in local mode;
+ * Docker keeps it hidden). The overlay sets an author `display`, so the
+ * `[hidden]` companion rule is required. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--bg);
+  text-align: center;
+}
+.splash[hidden] { display: none; }
+.splash__mark {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  animation: splash-pulse 2.2s ease-in-out infinite;
+}
+@keyframes splash-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.94; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+.splash__logo { width: 76px; height: 76px; border-radius: var(--radius); object-fit: cover; }
+.splash__title { margin: 0; }
+.splash__progress {
+  width: min(220px, 72vw);
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.splash__bar {
+  height: 100%;
+  width: 10%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+.splash__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 20px;
+}
+.splash__status { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+.splash__pct { color: var(--accent); font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.splash--error .splash__mark { animation: none; border-color: var(--danger); }
+.splash--error .splash__progress,
+.splash--error .splash__pct { display: none; }
+.splash--error .splash__status { color: var(--danger); max-width: 320px; }
+
+/* Local-mode "Add to Home Screen" tip: one banner above the tab bar with the
+ * dismiss action on the same row. Author `display` → `[hidden]` companion. */
+.install-tip {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  z-index: 35;
+  width: min(92vw, 420px);
+}
+.install-tip[hidden] { display: none; }
+.install-tip__text { margin: 0; min-width: 0; line-height: 1.4; }
+.install-tip .btn { flex: none; white-space: nowrap; }
+
+/* Settings → AI coach (BYOK, local offline runtime only): existing card/field
+ * tokens only; the trigger carries ARIA + .chip--on and the panel its own
+ * `[hidden]` companion. */
+.ai-card {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+.ai-card[hidden] { display: none; }
+.ai-card h3 { margin: 0; }
+.ai-card .muted { margin: 0; }
+.ai-card__panel { display: grid; gap: 10px; }
+.ai-card__panel[hidden] { display: none; }
+.ai-card__note { margin: 0; font-size: 0.78rem; line-height: 1.4; }
+.ai-card__error { margin: 0; color: var(--danger); font-size: 0.82rem; line-height: 1.4; }
+.ai-card__error[hidden] { display: none; }
+.ai-card__actions { display: flex; gap: 8px; }
+.ai-card__actions .btn { flex: 1 1 0; }
+
+/* Settings → Backup & Restore. One chip per row: the Ukrainian labels
+ * («Експортувати резервну копію») cannot share one 390 px card line, so the
+ * group is a one-column grid and every chip label stays on a single line. */
+.backup-card {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+.backup-card h3 { margin: 0; }
+.backup__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.backup__action { width: 100%; white-space: nowrap; }
+.backup__error {
+  margin: 10px 0 0;
+  color: var(--danger);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+/* Author `display` below beats the UA [hidden] rule — state both companions. */
+.backup__error[hidden] { display: none; }
+.backup__preview {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.backup__preview[hidden] { display: none; }
+.backup__preview-title { margin: 0; }
+.backup__compare { display: grid; gap: 4px; }
+.backup__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: baseline;
+}
+.backup__row-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.backup__row-value { font-size: 0.78rem; font-weight: 600; text-align: right; }
+.backup__preview-actions { display: flex; gap: 8px; }
+.backup__preview-actions .btn { flex: 1 1 0; }
+
+select, input[type="date"], input[type="number"] {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+  min-height: 42px;
+  width: 100%;
+}
+
+.warnings {
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--warn);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.warnings ul { margin: 6px 0 0; padding-left: 18px; }
+
+.group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Count pill plus «Додати вправу»: the add control lives on the group header so
+ * a group can grow past the generated count. */
+.group__tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.exercise {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  margin-bottom: 8px;
+}
+
+.exercise:last-child { margin-bottom: 0; }
+
+.exercise--done { opacity: 0.6; }
+.exercise--done .exercise__name { text-decoration: line-through; }
+
+.exercise__check {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.exercise__check[aria-pressed="true"] {
+  background: var(--good);
+  border-color: var(--good);
+  color: #04231a;
+}
+
+.exercise__body { flex: 1 1 auto; min-width: 0; }
+.exercise__name { font-size: 0.95rem; font-weight: 600; margin: 0; }
+
+/* English original under the Ukrainian name: small, muted, never a full line
+ * when the exercise has none (the element is omitted entirely). */
+.exercise__name-en {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* The risk marker. Informational on every screen: a span, never a control
+ * (issue #66 scoped the *banner* acknowledgement, not the chip). */
+.exercise__risk { color: var(--warn); margin-right: 6px; }
+
+/* Session row lead column: the completion checkbox with the order number
+ * directly beneath it. Both are 26 px wide, so the body start position is the
+ * same as when the number sat on the name line. The drag handle lives in the
+ * same column on both screens: it costs no horizontal space, and the chip row
+ * keeps its full width. */
+.exercise__lead {
+  flex: 0 0 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Reordering starts here and only here: `touch-action: none` is on the handle
+ * alone, so the card body keeps scrolling the page on a phone. */
+.grip {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 14px;
+  flex: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.55;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  /* No text selection can start under the finger/mouse that drags the row; the
+   * scroll axis stays untouched, since `touch-action` is the only scroll lever. */
+  user-select: none;
+}
+
+.exercise--dragging {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+.exercise--dragging .grip { opacity: 1; color: var(--accent); }
+
+/* The row under the pointer while a drag runs: only rows of the source muscle
+ * group ever carry it, so a cross-group row is visibly not a drop target. */
+.exercise--ghost { opacity: 0.45; outline: 2px dashed rgba(34, 211, 238, 0.55); }
+
+/* The ⋯ menu: a plain list of buttons inside the row. The companion
+ * `.exercise__menu[hidden]` rule is deliberate — an author `display` value on
+ * the container would otherwise defeat the `hidden` attribute. */
+.sheet {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.exercise__menu[hidden] { display: none; }
+
+/* Icon + label + hint on one row. The icon column is fixed and never shrinks,
+ * so a long label or hint wraps in the text column instead of pushing the glyph
+ * around or widening the menu. `currentColor` carries the danger tint. */
+.sheet__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet__item .ic {
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: inherit;
+}
+
+.sheet__item .ic__svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.sheet__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sheet__item:last-child { border-bottom: 0; }
+.sheet__item:active { background: var(--surface-2); }
+.sheet__item:disabled { cursor: default; opacity: 0.42; }
+/* «Прибрати …» keeps its destructive styling and lives only in this menu. */
+.sheet__item--danger { color: var(--danger); }
+
+.sheet__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* «Як виконувати» is a disclosure, not a chip: a borderless line under the
+ * chips keeps the widest control out of the chip row. */
+.disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.disclosure::after { content: "▾"; font-size: 0.6rem; }
+.disclosure[aria-expanded="true"]::after { content: "▴"; }
+
+/* Per-set logging (issue #120, session-card-sections F19): an always-visible
+ * bordered block directly under the chip row whose full-width header button
+ * opens a nested panel. The five-column grid keeps one set row on one line at
+ * 390 px: number, weight, reps/seconds, tick, remove. */
+.session-sets-block { margin-top: 8px; }
+
+.session-sets__toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.session-sets__toggle::after { content: "▾"; font-size: 0.6rem; color: var(--muted); }
+.session-sets__toggle[aria-expanded="true"]::after { content: "▴"; }
+
+/* A row that already has sets reads as filled: the accent tone marks the
+ * header button without turning it into a chip. */
+.session-sets__toggle--has { color: var(--accent); }
+
+.session-sets__last {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-sets {
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.session-sets__panel[hidden] { display: none; }
+
+.session-sets__head,
+.session-sets__row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 32px 26px;
+  gap: 4px;
+  align-items: center;
+}
+
+.session-sets__head {
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.session-sets__head span { min-width: 0; }
+
+.session-sets__row + .session-sets__row { margin-top: 4px; }
+
+.session-sets__num {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.session-sets__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.session-sets__input::placeholder { color: var(--muted); }
+
+/* The per-set tick carries the same good-tone pressed state as the row check:
+ * `aria-pressed` plus a `--good` fill and border. */
+.session-sets__tick {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.session-sets__tick[aria-pressed="true"] {
+  background: var(--good);
+  border-color: var(--good);
+  color: #04231a;
+}
+
+.session-sets__remove {
+  width: 26px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.session-sets__foot {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.session-sets__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+}
+
+/* The number is the draft's pill badge, not a bare prefix: `tag tag--index`
+ * provides the background/border/padding, this only sizes and centres it. It
+ * lives outside the name paragraph, so the done-state line-through misses it. */
+.exercise__num {
+  min-width: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Photo pair: stacked on a phone, side by side once there is room. The wrapper
+ * dissolves so its button sits with the other row chips and the gallery spans
+ * the full row beneath them. */
+.exercise__photo-block { display: contents; }
+.exercise__photos {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.exercise__photos[hidden] { display: none; }
+.exercise__photos figure { margin: 0; }
+.exercise__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.exercise__photos figcaption {
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-top: 2px;
+}
+
+.exercise__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.tag {
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+
+.tag--compound { background: rgba(52, 211, 153, 0.14); color: var(--good); }
+.tag--index { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+/* Per-exercise draft controls: compact chips under the meta line. The five-chip
+ * row (`⏱`/`Закріплено`, `Фото`, `Поради`, `⋯`) has to fit one 390 px line, so
+ * the gap is 5 px and the chip padding 9 px (measured: 302 px of 306 px). */
+.exercise__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+/* The overflow `⋯` trigger is a fixed-width icon button: it reads as an icon,
+ * not as a label, and it must not grow the row. */
+.chip--icon {
+  width: 30px;
+  padding: 6px 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.chip:active { background: var(--surface); }
+/* A chip that can never run (the pinned core's «Приховати») reads as disabled
+ * instead of promising a tap; its reason sits under the row it belongs to. */
+.chip[disabled] { opacity: 0.45; cursor: not-allowed; }
+.chip[disabled]:active { background: transparent; }
+.detail-actions__hint { margin: 6px 0 0; font-size: 0.75rem; }
+
+/* The detail screen's five action chips (Photo / Coach / Note / Configure /
+ * Hide) wrap onto as many lines as 390 px needs: the row never scrolls sideways
+ * (issue #68 F5), and the full-width photo pair wraps beneath the chips (F3). */
+.detail-actions {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+.detail-actions .chip { flex: 0 0 auto; }
+.chip--danger { border-color: rgba(248, 113, 113, 0.55); color: var(--danger); }
+.chip--add { border-color: rgba(34, 211, 238, 0.55); color: var(--accent); }
+/* «Закріплено» (issue #40): the row survives «Згенерувати». Green so "kept"
+ * never reads as the cyan "addable" state. */
+.chip--pinned {
+  border-color: rgba(52, 211, 153, 0.6);
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--good);
+}
+
+/* The chip whose panel is open on the catalog detail screen («Поради»,
+ * «Нотатка», «Налаштувати»). `aria-expanded` still gives the cyan border; the
+ * tint adds the filled state so exactly one chip reads as selected at a glance. */
+.chip--on {
+  border-color: rgba(34, 211, 238, 0.7);
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--accent);
+}
+
+.tag--risk {
+  background: rgba(251, 191, 36, 0.16);
+  color: var(--warn);
+}
+
+.group__empty {
+  margin: 6px 0 0;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.draft-hint {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.sticky-actions .row .btn { flex: 1 1 0; }
+
+/* Catalog: one scrolling chip row of muscle groups, two selects, then cards that
+ * reuse the exercise row conventions. */
+.chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.chips .chip { flex: 0 0 auto; }
+
+/* «Обмеження сьогодні» (2026-12-11-restriction-zones): a labelled state row
+ * above «✨ Згенерувати». Four toggle chips, no glyph (a state row, not an
+ * action row), and the row never wraps — the four labels fit one line inside
+ * the 336 px of content a 390 px screen leaves in a card. */
+.restrictions { margin: 12px 0 10px; }
+
+.restrictions__label {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.restrictions__chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow: visible;
+}
+
+/* Tighter padding than the shared chip so «Лікоть / зап'ястя» stays on the
+ * same line as the other three at 390 px; the height stays a 32 px tap target. */
+.restriction-chip { padding: 6px 7px; white-space: nowrap; }
+
+.restrictions__none { margin: 6px 0 0; }
+
+/* An author display beats the UA `[hidden]` rule — state it explicitly. */
+.restrictions__none[hidden] { display: none; }
+
+.catalog-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* AI intent search (issue #35): the name field and the «AI-пошук» trigger share
+ * one row. The trigger ships `hidden` and is revealed only when AI is enabled,
+ * so a disabled deployment renders exactly the old single field. */
+.catalog-search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.catalog-search-row .picker__search {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  margin-top: 0;
+}
+
+.catalog-search-row__ai {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The interpretation banner is a flex block, so it carries the mandatory
+ * `[hidden]` companion rule: an author `display` beats the UA `[hidden]` one
+ * (the v0.1.14 lesson), and without it the banner would never hide. */
+.catalog-intent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.catalog-intent[hidden] { display: none; }
+
+.catalog-intent__text {
+  margin: 0;
+  min-width: 0;
+}
+
+.catalog-intent .btn { flex: 0 0 auto; }
+
+.catalog-list { display: block; }
+
+.catalog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.catalog-card__open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 2px;
+  cursor: pointer;
+}
+
+.catalog-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 4px;
+}
+
+.catalog-detail .exercise__name { font-size: 1.05rem; }
+.catalog-detail .exercise__controls { margin-top: 10px; }
+
+.catalog-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+}
+
+.catalog-meta__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.catalog-meta__label { color: var(--muted); font-size: 0.75rem; }
+
+/* Metadata badges: neutral base (group, equipment, unknown enums), with
+ * per-value tones for level and type. */
+.meta-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.meta-badge--level-beginner {
+  color: var(--good);
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.meta-badge--level-intermediate {
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.meta-badge--level-expert {
+  color: var(--warn);
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.meta-badge--type-compound {
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.meta-badge--type-isolation {
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.16);
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.catalog-meta__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* Execution steps (issue #13): a numbered list that swaps between the active
+ * language and the original with identical typography in both. */
+.instructions {
+  margin: 12px 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.instructions__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* The «Як виконувати» disclosure is the section head; the shared button carries
+ * its own top margin for the draft rows, so zero it inside the head row. */
+.instructions__head .disclosure { margin-top: 0; }
+
+.instructions__lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.instructions__lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 4px 8px;
+  min-height: 26px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.instructions__lang-btn.is-active {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--accent);
+}
+
+.instructions__steps {
+  margin: 8px 0 0;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* Author `display: flex` above beats the UA `[hidden]` rule, so the companion
+ * rule is what makes «Як виконувати» actually collapse — on the session screen
+ * and on the «Тренування» draft rows (#23). Same pattern as .picker[hidden]. */
+.instructions__steps[hidden] { display: none; }
+
+.instructions__step { margin: 0; }
+
+/* Add-to-workout panel: closed by default, opens under the detail action. */
+.catalog-add {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.catalog-add[hidden] { display: none; }
+.catalog-add .muted { margin: 0 0 8px; }
+.catalog-add__days { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+/* Catalog management (exercise-management): the header actions, the
+ * «Нова вправа» entry point and the settings panel reuse one field style.
+ * Nothing here is a modal; the create form has its own screen. */
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.catalog-create {
+  margin-top: 10px;
+}
+
+.catalog-form,
+.catalog-config {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catalog-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.catalog-form label,
+.catalog-config label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.catalog-form input[type="text"],
+.catalog-form input[type="number"],
+.catalog-form textarea,
+.catalog-config input[type="text"],
+.catalog-config input[type="number"],
+.catalog-config textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 42px;
+  width: 100%;
+}
+
+.catalog-form textarea,
+.catalog-config textarea { min-height: 84px; resize: vertical; }
+
+.catalog-form__check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  font-size: 0.85rem !important;
+  color: var(--text) !important;
+}
+
+.catalog-form__check input { width: 18px; height: 18px; accent-color: var(--accent-strong); }
+
+/* «Ризик для зон»: one labelled block of four independent checkboxes. The
+ * two-column grid keeps the group compact at 390 px; the legend is the label,
+ * exactly like a text field's. */
+.catalog-form__zones {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.catalog-form__zones legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.catalog-form__zones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+
+/* Custom exercise photos (#119): the create and Configure forms share one
+ * two-slot fieldset. Legend and hint span the full row; the slots pair at
+ * ≥360 px and stack below that. No new tokens — the preview reuses the photo
+ * radius and the existing muted/input colours. */
+.catalog-form__photos {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.catalog-form__photos legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.catalog-form__photos-hint { margin: 0; }
+.catalog-form__photos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px 12px;
+}
+@media (min-width: 360px) {
+  .catalog-form__photos-grid { grid-template-columns: 1fr 1fr; }
+}
+.photo-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.photo-slot__label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.photo-slot__preview {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  object-fit: contain;
+}
+.photo-slot__preview[hidden] { display: none; }
+.photo-slot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.photo-slot__actions .btn[hidden] { display: none; }
+
+/* The panel is the element that appears and disappears, so the rhythm below its
+ * last row lives here: the save row never touches «Додати в тренування», and a
+ * closed panel leaves no band behind because nothing is rendered. */
+.catalog-config {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.catalog-config__title { margin: 0; font-size: 0.85rem; }
+
+.catalog-config .muted { margin: 0; }
+
+/* Muted styling marks a retired exercise in the list; the pill alone would be
+ * too easy to miss once the list is long. */
+.catalog-card--inactive { opacity: 0.62; }
+.catalog-card__state { display: inline-block; margin-bottom: 6px; }
+
+/* «Моя нотатка»: the gym-floor setup cue is content — the stored text (or a
+ * muted prompt) with the editor behind the «Нотатка» chip, never a fifth chip in
+ * `.exercise__controls`. */
+.note-block {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.note-block--empty { border-top: 0; padding-top: 0; }
+.note-block--session { margin-top: 8px; border-top: 0; padding-top: 0; }
+
+.note-block__title {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.note-block__text {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.note-block__input {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  margin-top: 6px;
+  padding: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.note-block--session .note-block__input { min-height: 64px; }
+.note-block__actions { display: flex; gap: 8px; margin-top: 8px; }
+.note-block--session .disclosure { margin-top: 4px; }
+.note-block__prompt { font-weight: 400; }
+
+/* Exercise picker: a bottom sheet with one scrollable, searchable list. */
+.picker {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(4, 8, 18, 0.72);
+  padding: 12px;
+}
+
+.picker[hidden] { display: none; }
+
+.picker__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100dvh - 24px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.picker__search {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.picker__legend {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.picker__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.picker__list li + li { margin-top: 6px; }
+
+.picker__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text);
+  padding: 10px;
+  cursor: pointer;
+}
+
+.picker__item--risky { border-color: rgba(251, 191, 36, 0.45); }
+.picker__item.is-current { border-color: var(--accent); }
+.picker__item:active { background: var(--surface); }
+
+.picker__name { font-size: 0.9rem; font-weight: 600; }
+.picker__meta { color: var(--muted); font-size: 0.72rem; }
+.picker__risk { color: var(--warn); }
+.picker__status { color: var(--muted); font-size: 0.85rem; padding: 12px; text-align: center; }
+
+/* The picker names the scope of its list (#63): the replaced row's muscle group
+ * only. A statement, not an action — no glyph. */
+.picker__scope { margin: 4px 0 0; font-size: 0.75rem; }
+
+/* Stale plan (#63): a banner, never a wall. It sits inside the sticky actions
+ * block, directly above «🏋️ Почати тренування», and disappears with the
+ * conflict it names. */
+.stale-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: 12px;
+}
+
+/* An author display beats the UA `[hidden]` rule — state it explicitly. */
+.stale-banner[hidden] { display: none; }
+
+/* The banner's two controls stay on one line at 390 px (#66): «🔄 Перегенерувати»
+ * and «✕ Закрити» share the row the text leaves free. */
+.stale-banner__actions { display: flex; gap: 8px; flex-wrap: nowrap; }
+.stale-banner__actions .btn { flex: 0 1 auto; white-space: nowrap; }
+
+.stale-banner__text { margin: 0; color: var(--warn); font-size: 0.78rem; line-height: 1.35; }
+
+/* The start confirmation: one sheet, two actions, the same panel pattern as the
+ * picker so the two modals cannot drift visually. */
+.confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(4, 8, 18, 0.72);
+  padding: 12px;
+}
+
+.confirm[hidden] { display: none; }
+
+.confirm__panel {
+  width: 100%;
+  max-width: 640px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.confirm__title { margin: 0; }
+.confirm__text { margin: 8px 0 12px; font-size: 0.85rem; line-height: 1.4; }
+
+.confirm__actions { display: flex; gap: 8px; }
+
+.confirm__actions .btn { flex: 1 1 0; }
+
+body.is-modal { overflow: hidden; }
+
+.sticky-actions {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 8px);
+  margin-top: 4px;
+  padding-top: 8px;
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
+}
+
+.session-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* «Повторити як чернетку» (issue #40): the wrapper stays zero-height while the
+ * button is hidden, since the margin lives on the button itself. */
+.session-repeat { margin: 0; }
+.session-repeat .btn { margin-top: 10px; }
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0;
+  background: var(--good);
+  transition: width 0.25s ease;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.history-item { cursor: pointer; }
+
+.history-item__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-item__date { font-weight: 650; font-size: 0.95rem; }
+.history-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.history-item__metrics { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+.history-item__exercises {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.history-item__exercises li {
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+
+.history-item__exercises .exercise__name-en {
+  margin-top: 0;
+}
+
+/* History detail (issue #68 F11): read-only session details inside «Історія».
+ * Layout glue only — every visual role reuses an existing class/token. */
+.history-detail__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-detail__status {
+  flex: 0 0 auto;
+}
+
+/* Read-only logged sets under a History detail row's meta line (issue #120):
+ * muted, tabular, wraps inside the card; no control is rendered beside it. */
+.history-detail__sets {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 28px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid;
+  /* Five tabs, five equal columns: ~78 px each at 390 px. */
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(19, 28, 49, 0.97);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  z-index: 20;
+}
+
+.tabbar__btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+/* Every label stays on one line at 390 px; the longest, «Тренування», must not
+ * fold into the icon column. */
+.tabbar__btn > span:last-child {
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.tabbar__btn.is-active { color: var(--accent); }
+.tabbar__icon { font-size: 1.15rem; line-height: 1; }
+
+/* Update prompt: one banner above the tab bar; the page reloads only on tap. */
+.update-banner {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  z-index: 40;
+  max-width: min(92vw, 420px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.update-banner[hidden] { display: none; }
+
+.update-banner .btn { flex: none; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  transform: translateX(-50%);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  z-index: 30;
+  max-width: min(90vw, 420px);
+  text-align: center;
+}
+
+@media (min-width: 620px) {
+  .exercise__photos { grid-template-columns: 1fr 1fr; }
+  .metrics { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+  .settings__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* App bottom-sheet menu: the former header language switch and page footer
+ * move into a modal sheet. Layering: above .tabbar (20), below .toast (30)
+ * and #update-banner (40) so update feedback stays visible while it is open.
+ * Every author `display` below ships its `[hidden] { display: none; }`
+ * companion; the sheet body is the only scroll container, the head and footer
+ * stay pinned. */
+body.is-app-menu-open { overflow: hidden; }
+
+.app-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.app-menu[hidden] { display: none; }
+
+.app-menu__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 18, 0.62);
+  backdrop-filter: blur(1px);
+}
+
+.app-menu__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92dvh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.app-menu__grabber {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 10px auto 4px;
+  flex: none;
+}
+
+.app-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 16px 10px;
+  flex: none;
+}
+
+.app-menu__brandline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-menu__logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: block;
+}
+
+.app-menu__brandline strong {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.app-menu__sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.app-menu__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+
+.app-menu__close svg { display: block; }
+
+.app-menu__body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 16px 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.app-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-menu__list[hidden] { display: none; }
+
+.app-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-menu__row[hidden] { display: none; }
+
+.app-menu__row:active { background: rgba(34, 211, 238, 0.14); }
+
+.app-menu__row-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--accent);
+}
+
+.app-menu__row-icon svg { display: block; }
+
+#menu-row-install .app-menu__row-icon { color: var(--good); }
+#menu-row-about .app-menu__row-icon { color: var(--muted); }
+
+.app-menu__row-txt {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-menu__row-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.app-menu__row-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-menu__row-chev {
+  color: var(--muted);
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.app-menu__row-chev svg { display: block; }
+
+.app-menu__panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-menu__panel[hidden] { display: none; }
+
+.app-menu__subhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 8px;
+  flex: none;
+}
+
+.app-menu__back {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+
+.app-menu__back svg { display: block; }
+
+.app-menu__panel-title {
+  flex: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.app-menu__panel-body { padding-top: 2px; }
+
+.app-menu__panel-body .card { margin: 0; }
+
+.app-menu__about {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.app-menu__about p { margin: 0; }
+
+.app-menu__about-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.app-menu__link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-menu__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px calc(15px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.app-menu__ver {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.app-menu__ver-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.app-menu__conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--good);
+  white-space: nowrap;
+}
+
+.app-menu__conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+  flex: none;
+}
+
+.app-menu__conn--offline { color: var(--warn); }
+
+.app-menu__conn--offline .app-menu__conn-dot {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border: 1.5px solid var(--warn);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+}
+
+.app-menu__lang { padding: 2px; }
+
+.app-menu__lang .lang-toggle__btn {
+  font-size: 0.68rem;
+  padding: 5px 8px;
+  min-height: 26px;
+}
+
+@media (max-width: 360px) {
+  .app-menu__foot { flex-wrap: wrap; row-gap: 6px; }
+}
+
+/* ------------------------------------------------ technique coach (AI) */
+/* The section/controls below are rendered only when /api/ai/status reports
+ * enabled; with AI disabled the detail and session screens look unchanged. */
+.coach--detail {
+  margin: 12px 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* The «Поради» chip opens and closes this section in place, so the answer that
+ * is already rendered survives a collapse. */
+.coach--detail[hidden] { display: none; }
+
+.coach__title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.coach__chips {
+  margin-bottom: 8px;
+  /* The three presets wrap inside the panel instead of scrolling sideways on a
+   * phone. The catalog's shared `.chips` filter keeps its horizontal scroll. */
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.coach__ask {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.coach__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.coach__answer {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.coach__answer-text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.coach__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.exercise__steps {
+  margin-top: 8px;
+}
+
+/* The compact list keeps the same step body size as the detail screen: one
+ * typography role for steps everywhere, only the top margin tightens. */
+.instructions__steps--compact {
+  margin-top: 6px;
+}
+
+.exercise__coach {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.chip[aria-expanded="true"] {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: var(--accent);
+}
+
+
+/* ---------------------------------------------- pre-workout steering (#17) */
+.steering {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+/* Same companion rule as .picker[hidden] / .update-banner[hidden]: the display
+ * above wins over the UA [hidden] rule, so the bar must be told to disappear
+ * when the AI status check reports disabled. */
+.steering[hidden] { display: none; }
+
+.steering__label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.steering__input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.steering__input:focus {
+  outline: 2px solid rgba(34, 211, 238, 0.45);
+  outline-offset: 1px;
+}
+
+.steer-notes {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--danger);
+}
+
+.rationale {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.rationale__text {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.rationale__text:empty { display: none; }
+
+
+/* --------------------------------------------- session feedback + debrief (#18) */
+/* Both blocks ship `hidden` in the markup. `.feedback` and `.debrief` set a
+ * display value below, so each needs its `[hidden]` companion rule: the UA
+ * `[hidden]` rule alone loses to an author `display` (the v0.1.14 lesson). */
+.feedback {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+.feedback[hidden] { display: none; }
+
+.feedback__label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.feedback__ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.feedback__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.feedback__check input { width: 18px; height: 18px; }
+
+.feedback__notes {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.feedback__notes textarea {
+  width: 100%;
+  min-height: 56px;
+  resize: vertical;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.feedback__notes textarea:focus {
+  outline: 2px solid rgba(34, 211, 238, 0.45);
+  outline-offset: 1px;
+}
+
+.history-item__note {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.debrief {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.debrief[hidden] { display: none; }
+
+.debrief__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.debrief__text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.debrief__text:empty { display: none; }
+
+/* --------------------------------------- completion summary step (#68 F16) */
+/* The final action block ships `hidden` in the markup and sets an author
+ * `display` below, so it needs its `[hidden]` companion rule (the v0.1.14
+ * lesson). */
+.session-finish {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.session-finish[hidden] { display: none; }
+
+.session-finish__lead {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------ session timers (#38) */
+/* Both bars ship `hidden` in the markup and set an author `display` below, so
+ * each needs its `[hidden] { display: none; }` companion rule (the v0.1.14
+ * lesson). The same applies to the inner action rows. */
+.rest-timer,
+.workout-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rest-timer[hidden] { display: none; }
+.workout-timer[hidden] { display: none; }
+.rest-timer__actions[hidden] { display: none; }
+
+.rest-timer {
+  justify-content: space-between;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.rest-timer__name {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.rest-timer__remaining {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.rest-timer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rest-timer__done-label {
+  color: var(--good);
+  font-size: 0.85rem;
+}
+
+.workout-timer {
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.workout-timer__elapsed {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.workout-timer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.workout-timer__saved {
+  color: var(--good);
+  font-size: 0.8rem;
+}
+
+/* ------------------------------------------ sticky session timer dock (#115) */
+/* Out-of-flow shelf flush with the bottom edge of `.app-header`: showing or
+ * hiding a line never shifts `<main>` or the scroll height, so scroll-out
+ * detection cannot oscillate. */
+.timer-dock {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(11, 17, 32, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+}
+
+.timer-dock[hidden] { display: none; }
+.timer-dock__inner { max-width: 720px; margin: 0 auto; }
+
+.timer-dock__workout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.timer-dock__workout[hidden] { display: none; }
+
+.timer-dock__jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timer-dock__jump[hidden] { display: none; }
+
+.timer-dock__dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: timer-dock-pulse 1.4s ease-in-out infinite;
+}
+
+.timer-dock__workout--paused .timer-dock__dot {
+  background: transparent;
+  border: 1.5px solid var(--muted);
+  animation: none;
+}
+
+.timer-dock__elapsed {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.timer-dock__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@keyframes timer-dock-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* The single `#rest-timer` bar lives inside the dock (one DOM node, never
+ * duplicated). The base rule already gives it `display: flex; flex-wrap:
+ * wrap`; each line child spans 100% so it stacks under the workout line. */
+.timer-dock .rest-timer {
+  justify-content: flex-start;
+  margin-top: 0;
+  padding: 8px 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.timer-dock__workout:not([hidden]) + .rest-timer {
+  border-top: 1px solid var(--border);
+}
+
+.timer-dock .rest-timer[hidden] { display: none; }
+
+.rest-timer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rest-timer__top[hidden] { display: none; }
+
+.rest-timer__remaining { color: var(--accent); }
+.rest-timer--done .rest-timer__remaining { color: var(--good); }
+
+.timer-dock .rest-timer__actions {
+  width: 100%;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+.timer-dock .rest-timer__done-label {
+  margin-right: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.rest-timer__progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.rest-timer__progress[hidden] { display: none; }
+
+.rest-timer__bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.rest-timer--done .rest-timer__bar { background: var(--good); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-ecg path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .timer-dock__dot { animation: none; }
+}
+
+/* ============================================================
+ * History period digest (#36)
+ * Inline SVG charts and semantic-tone bars rendered from
+ * GET /api/history/digest. Violet (#a78bfa) is the documented
+ * chart tone for the core bucket / isolation split; every
+ * other colour is an existing token.
+ * ============================================================ */
+.history-digest {
+  font-variant-numeric: tabular-nums;
+}
+.history-digest__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.history-digest__heading { min-width: 0; }
+.history-digest__heading h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.history-digest__range {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.history-digest__range[hidden] { display: none; }
+.history-digest__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.history-digest__windows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+}
+.history-digest__controls .chip { white-space: nowrap; flex: 0 0 auto; }
+.history-digest__window { padding: 6px 8px; }
+.history-digest__action {
+  margin-left: auto;
+  padding: 6px 10px;
+}
+.history-digest__body {
+  display: grid;
+  gap: 0;
+  margin-top: 10px;
+  min-width: 0;
+}
+.history-digest__body[hidden] { display: none; }
+.history-digest__body > .btn--block { margin-top: 12px; }
+
+.digest-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  min-width: 0;
+}
+.digest-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.digest-tile--sessions,
+.digest-tile--completion { min-width: 0; }
+.digest-tile__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.digest-tile__value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+.digest-tile__sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.digest-chart-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.digest-chart-card--volume,
+.digest-chart-card--weight { min-width: 0; }
+.digest-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.digest-chart-title {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.digest-chart-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.digest-chart-big {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+.digest-chart-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.digest-chart {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+.digest-chart--spark { height: 56px; }
+.digest-chart--cadence {
+  height: 42px;
+  margin-top: 4px;
+}
+.digest-arc-gauge {
+  display: block;
+  width: 100%;
+  max-width: 116px;
+  height: 62px;
+  margin: 2px auto 0;
+}
+.digest-arc-gauge__text {
+  fill: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+.digest-dot-start { fill: var(--surface); }
+
+.digest-stroke--track { stroke: var(--bg); }
+.digest-stroke--muted { stroke: var(--border); }
+.digest-stroke--accent { stroke: var(--accent); }
+.digest-stroke--good { stroke: var(--good); }
+.digest-stroke--warn { stroke: var(--warn); }
+.digest-shape--muted { fill: var(--border); }
+.digest-shape--accent { fill: var(--accent); }
+.digest-shape--good { fill: var(--good); }
+.digest-shape--warn { fill: var(--warn); }
+.digest-area--accent { fill: rgba(34, 211, 238, 0.14); }
+.digest-area--good { fill: rgba(52, 211, 153, 0.14); }
+.digest-area--warn { fill: rgba(251, 191, 36, 0.16); }
+
+.digest-surface--accent { background: var(--accent); }
+.digest-surface--good { background: var(--good); }
+.digest-surface--warn { background: var(--warn); }
+.digest-surface--danger { background: var(--danger); }
+.digest-surface--violet { background: #a78bfa; }
+
+.digest-badge--good {
+  color: var(--good);
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+.digest-badge--warn {
+  color: var(--warn);
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+.digest-badge--accent {
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.digest-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.digest-section {
+  min-width: 0;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.digest-section--effort,
+.digest-section--balance,
+.digest-section--split,
+.digest-section--progress,
+.digest-section--skipped,
+.digest-section--details { min-width: 0; }
+.digest-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  margin: 0 0 8px;
+}
+.digest-section__title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.digest-section__head .digest-section__title { margin: 0; }
+.digest-section__meta {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+.digest-section__meta--danger { color: var(--danger); }
+.digest-section__tag {
+  font-weight: 500;
+  color: var(--muted);
+}
+.digest-section__tag--warn { color: var(--warn); }
+
+.digest-spectrum,
+.digest-balance {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 10px;
+  padding: 1px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.digest-balance--thin { height: 8px; }
+.digest-spectrum__seg,
+.digest-balance__seg {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+}
+.digest-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.digest-section--balance .digest-legend { margin: 4px 0 10px; }
+.digest-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.digest-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.digest-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  margin-bottom: 7px;
+}
+.digest-bar-row:last-child { margin-bottom: 0; }
+.digest-bar-name {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.digest-bar-val {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.digest-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.digest-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.digest-fill--good { background: var(--good); }
+
+.digest-pr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.digest-pr-row:last-child { margin-bottom: 0; }
+.digest-pr-name {
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.digest-pr-val {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.digest-pr-delta {
+  font-weight: 700;
+  color: var(--good);
+}
+
+.digest-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 6px;
+}
+.digest-badges:last-child { margin-bottom: 0; }
+
+.digest-section--details { padding-bottom: 2px; }
+.digest-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+.digest-disclosure:hover { color: var(--text); }
+.digest-details {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.digest-details[hidden] { display: none; }
+.digest-details__item {
+  display: grid;
+  gap: 0;
+}
+.digest-details__item .digest-legend { margin-top: 5px; }
+.digest-settings-line {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.digest-ai-box {
+  min-width: 0;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.digest-ai-box__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.digest-ai-box__hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.digest-ai-bullets {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--text);
+}
+.digest-ai-bullets li { margin-bottom: 4px; }
+.digest-ai-bullets li:last-child { margin-bottom: 0; }
+
+.digest-empty {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}

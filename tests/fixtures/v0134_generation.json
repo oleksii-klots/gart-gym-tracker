@@ -1,0 +1,984 @@
+{
+ "_comment": "Captured from tag v0.1.34 (backend/generator.py) on a database built by tests/conftest.py's seeding. shoulder_filter_on: the seeded library as-is; shoulder_ignored: every shoulder_safe forced to 1. Keys are '<starter sort_order>:<seed>'. Renumbered once: 2026-12-13-exercise-library-expansion §2 appends four seed rows (ids 66-69), so the fixed core default moves 66 -> 70; every other id is unchanged, i.e. the same exercises in the same order.",
+ "generated_by": "git show v0.1.34:backend/generator.py",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "shoulder_filter_on": {
+  "0:0": {
+   "abs": [
+    70
+   ],
+   "back": [
+    4,
+    8,
+    3
+   ],
+   "biceps": [
+    26,
+    25,
+    21
+   ],
+   "chest": [
+    13,
+    9,
+    10
+   ],
+   "triceps": [
+    32,
+    27,
+    31
+   ]
+  },
+  "0:1": {
+   "abs": [
+    70
+   ],
+   "back": [
+    1,
+    4,
+    5
+   ],
+   "biceps": [
+    25,
+    26,
+    21
+   ],
+   "chest": [
+    14,
+    10,
+    9
+   ],
+   "triceps": [
+    32,
+    27,
+    28
+   ]
+  },
+  "0:2": {
+   "abs": [
+    70
+   ],
+   "back": [
+    3,
+    4,
+    8
+   ],
+   "biceps": [
+    25,
+    26,
+    22
+   ],
+   "chest": [
+    14,
+    13,
+    9
+   ],
+   "triceps": [
+    32,
+    30,
+    29
+   ]
+  },
+  "0:3": {
+   "abs": [
+    70
+   ],
+   "back": [
+    7,
+    1,
+    3
+   ],
+   "biceps": [
+    26,
+    25,
+    22
+   ],
+   "chest": [
+    10,
+    9,
+    14
+   ],
+   "triceps": [
+    32,
+    28,
+    31
+   ]
+  },
+  "0:4": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    2,
+    4
+   ],
+   "biceps": [
+    26,
+    25,
+    20
+   ],
+   "chest": [
+    14,
+    13,
+    15
+   ],
+   "triceps": [
+    32,
+    30,
+    31
+   ]
+  },
+  "0:5": {
+   "abs": [
+    70
+   ],
+   "back": [
+    7,
+    8,
+    1
+   ],
+   "biceps": [
+    26,
+    25,
+    24
+   ],
+   "chest": [
+    17,
+    14,
+    13
+   ],
+   "triceps": [
+    32,
+    27,
+    29
+   ]
+  },
+  "0:6": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    4,
+    7
+   ],
+   "biceps": [
+    25,
+    26,
+    20
+   ],
+   "chest": [
+    17,
+    9,
+    14
+   ],
+   "triceps": [
+    32,
+    29,
+    30
+   ]
+  },
+  "0:7": {
+   "abs": [
+    70
+   ],
+   "back": [
+    7,
+    4,
+    2
+   ],
+   "biceps": [
+    26,
+    25,
+    22
+   ],
+   "chest": [
+    9,
+    15,
+    13
+   ],
+   "triceps": [
+    32,
+    29,
+    27
+   ]
+  },
+  "0:8": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    3,
+    8
+   ],
+   "biceps": [
+    25,
+    26,
+    22
+   ],
+   "chest": [
+    17,
+    15,
+    13
+   ],
+   "triceps": [
+    32,
+    29,
+    27
+   ]
+  },
+  "0:9": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    8,
+    3
+   ],
+   "biceps": [
+    25,
+    26,
+    18
+   ],
+   "chest": [
+    17,
+    14,
+    9
+   ],
+   "triceps": [
+    32,
+    30,
+    31
+   ]
+  },
+  "1:0": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    61
+   ],
+   "hamstrings_glutes": [
+    56,
+    59,
+    58
+   ],
+   "quads": [
+    48,
+    43,
+    44
+   ],
+   "shoulders": [
+    38,
+    34,
+    37
+   ]
+  },
+  "1:1": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    62
+   ],
+   "hamstrings_glutes": [
+    56,
+    59,
+    58
+   ],
+   "quads": [
+    49,
+    44,
+    52
+   ],
+   "shoulders": [
+    34,
+    38,
+    37
+   ]
+  },
+  "1:2": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    65
+   ],
+   "hamstrings_glutes": [
+    56,
+    59,
+    58
+   ],
+   "quads": [
+    47,
+    43,
+    49
+   ],
+   "shoulders": [
+    38,
+    34,
+    36
+   ]
+  },
+  "1:3": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    61
+   ],
+   "hamstrings_glutes": [
+    59,
+    56,
+    58
+   ],
+   "quads": [
+    42,
+    44,
+    47
+   ],
+   "shoulders": [
+    34,
+    38,
+    39
+   ]
+  },
+  "1:4": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    61
+   ],
+   "hamstrings_glutes": [
+    56,
+    58,
+    53
+   ],
+   "quads": [
+    49,
+    48,
+    47
+   ],
+   "shoulders": [
+    38,
+    34,
+    35
+   ]
+  },
+  "1:5": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    62
+   ],
+   "hamstrings_glutes": [
+    59,
+    53,
+    56
+   ],
+   "quads": [
+    52,
+    42,
+    47
+   ],
+   "shoulders": [
+    34,
+    38,
+    35
+   ]
+  },
+  "1:6": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    60
+   ],
+   "hamstrings_glutes": [
+    59,
+    53,
+    56
+   ],
+   "quads": [
+    52,
+    46,
+    44
+   ],
+   "shoulders": [
+    38,
+    34,
+    37
+   ]
+  },
+  "1:7": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    61
+   ],
+   "hamstrings_glutes": [
+    59,
+    58,
+    53
+   ],
+   "quads": [
+    44,
+    42,
+    46
+   ],
+   "shoulders": [
+    34,
+    38,
+    37
+   ]
+  },
+  "1:8": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    60
+   ],
+   "hamstrings_glutes": [
+    58,
+    53,
+    56
+   ],
+   "quads": [
+    52,
+    48,
+    43
+   ],
+   "shoulders": [
+    38,
+    34,
+    36
+   ]
+  },
+  "1:9": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    65
+   ],
+   "hamstrings_glutes": [
+    53,
+    58,
+    56
+   ],
+   "quads": [
+    46,
+    43,
+    52
+   ],
+   "shoulders": [
+    38,
+    34,
+    36
+   ]
+  }
+ },
+ "shoulder_ignored": {
+  "0:0": {
+   "abs": [
+    70
+   ],
+   "back": [
+    4,
+    8,
+    3
+   ],
+   "biceps": [
+    26,
+    25,
+    21
+   ],
+   "chest": [
+    13,
+    9,
+    10
+   ],
+   "triceps": [
+    32,
+    33,
+    27
+   ]
+  },
+  "0:1": {
+   "abs": [
+    70
+   ],
+   "back": [
+    1,
+    4,
+    5
+   ],
+   "biceps": [
+    25,
+    26,
+    21
+   ],
+   "chest": [
+    14,
+    10,
+    9
+   ],
+   "triceps": [
+    32,
+    27,
+    33
+   ]
+  },
+  "0:2": {
+   "abs": [
+    70
+   ],
+   "back": [
+    3,
+    4,
+    8
+   ],
+   "biceps": [
+    25,
+    26,
+    22
+   ],
+   "chest": [
+    14,
+    13,
+    9
+   ],
+   "triceps": [
+    32,
+    30,
+    29
+   ]
+  },
+  "0:3": {
+   "abs": [
+    70
+   ],
+   "back": [
+    7,
+    1,
+    3
+   ],
+   "biceps": [
+    26,
+    25,
+    22
+   ],
+   "chest": [
+    10,
+    9,
+    14
+   ],
+   "triceps": [
+    32,
+    33,
+    28
+   ]
+  },
+  "0:4": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    2,
+    4
+   ],
+   "biceps": [
+    26,
+    25,
+    20
+   ],
+   "chest": [
+    14,
+    13,
+    15
+   ],
+   "triceps": [
+    32,
+    30,
+    31
+   ]
+  },
+  "0:5": {
+   "abs": [
+    70
+   ],
+   "back": [
+    7,
+    8,
+    1
+   ],
+   "biceps": [
+    26,
+    25,
+    24
+   ],
+   "chest": [
+    17,
+    14,
+    13
+   ],
+   "triceps": [
+    32,
+    27,
+    29
+   ]
+  },
+  "0:6": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    4,
+    7
+   ],
+   "biceps": [
+    25,
+    26,
+    20
+   ],
+   "chest": [
+    17,
+    9,
+    14
+   ],
+   "triceps": [
+    32,
+    29,
+    30
+   ]
+  },
+  "0:7": {
+   "abs": [
+    70
+   ],
+   "back": [
+    7,
+    4,
+    2
+   ],
+   "biceps": [
+    26,
+    25,
+    22
+   ],
+   "chest": [
+    9,
+    15,
+    13
+   ],
+   "triceps": [
+    32,
+    29,
+    27
+   ]
+  },
+  "0:8": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    3,
+    8
+   ],
+   "biceps": [
+    25,
+    26,
+    22
+   ],
+   "chest": [
+    17,
+    15,
+    13
+   ],
+   "triceps": [
+    32,
+    29,
+    27
+   ]
+  },
+  "0:9": {
+   "abs": [
+    70
+   ],
+   "back": [
+    5,
+    8,
+    3
+   ],
+   "biceps": [
+    25,
+    26,
+    18
+   ],
+   "chest": [
+    17,
+    14,
+    9
+   ],
+   "triceps": [
+    32,
+    30,
+    31
+   ]
+  },
+  "1:0": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    60
+   ],
+   "hamstrings_glutes": [
+    59,
+    58,
+    56
+   ],
+   "quads": [
+    49,
+    46,
+    42
+   ],
+   "shoulders": [
+    41,
+    38,
+    34
+   ]
+  },
+  "1:1": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    60
+   ],
+   "hamstrings_glutes": [
+    53,
+    58,
+    59
+   ],
+   "quads": [
+    47,
+    43,
+    42
+   ],
+   "shoulders": [
+    34,
+    38,
+    41
+   ]
+  },
+  "1:2": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    63
+   ],
+   "hamstrings_glutes": [
+    53,
+    58,
+    56
+   ],
+   "quads": [
+    47,
+    46,
+    52
+   ],
+   "shoulders": [
+    41,
+    38,
+    34
+   ]
+  },
+  "1:3": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    61
+   ],
+   "hamstrings_glutes": [
+    59,
+    58,
+    53
+   ],
+   "quads": [
+    49,
+    43,
+    42
+   ],
+   "shoulders": [
+    34,
+    38,
+    41
+   ]
+  },
+  "1:4": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    65
+   ],
+   "hamstrings_glutes": [
+    59,
+    53,
+    56
+   ],
+   "quads": [
+    47,
+    46,
+    48
+   ],
+   "shoulders": [
+    38,
+    34,
+    41
+   ]
+  },
+  "1:5": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    60
+   ],
+   "hamstrings_glutes": [
+    59,
+    58,
+    56
+   ],
+   "quads": [
+    47,
+    52,
+    46
+   ],
+   "shoulders": [
+    41,
+    34,
+    38
+   ]
+  },
+  "1:6": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    62
+   ],
+   "hamstrings_glutes": [
+    58,
+    53,
+    59
+   ],
+   "quads": [
+    44,
+    42,
+    47
+   ],
+   "shoulders": [
+    38,
+    41,
+    34
+   ]
+  },
+  "1:7": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    62
+   ],
+   "hamstrings_glutes": [
+    59,
+    58,
+    53
+   ],
+   "quads": [
+    42,
+    44,
+    48
+   ],
+   "shoulders": [
+    34,
+    41,
+    38
+   ]
+  },
+  "1:8": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    62
+   ],
+   "hamstrings_glutes": [
+    58,
+    56,
+    59
+   ],
+   "quads": [
+    48,
+    46,
+    49
+   ],
+   "shoulders": [
+    38,
+    41,
+    34
+   ]
+  },
+  "1:9": {
+   "abs": [
+    70
+   ],
+   "calves": [
+    63
+   ],
+   "hamstrings_glutes": [
+    58,
+    59,
+    56
+   ],
+   "quads": [
+    44,
+    49,
+    47
+   ],
+   "shoulders": [
+    38,
+    41,
+    34
+   ]
+  }
+ },
+ "starters": [
+  0,
+  1
+ ]
+}

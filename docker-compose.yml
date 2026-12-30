@@ -1,0 +1,24 @@
+services:
+  gym-tracker:
+    # Published release image: ghcr.io/oleksii-klots/gart-gym-tracker
+    # Pin an explicit release tag — never :latest.
+    image: ghcr.io/oleksii-klots/gart-gym-tracker:1.0.0
+    container_name: gym-tracker
+    restart: unless-stopped
+    ports:
+      - "8099:8099"
+    volumes:
+      # All application data lives in ./data; back it up before upgrades.
+      - ./data:/data
+    environment:
+      GYM_DB_PATH: /data/gym.db
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=3).status == 200 else 1)
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
