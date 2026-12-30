@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # The release version is the git tag the image is built from. It has no default:
 # the build must be told which release it is producing, otherwise the running app
