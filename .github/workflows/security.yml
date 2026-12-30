@@ -34,8 +34,9 @@ jobs:
           if [ -n "${PUBLIC_DENYLIST:-}" ]; then
             python scripts/check_public_clean.py --allowlist scripts/public-export.txt --require-denylist
           elif [ "${{ github.event_name }}" = "pull_request" ] \
-            && [ "${{ github.event.pull_request.head.repo.full_name }}" != "${{ github.repository }}" ]; then
-            echo "Fork pull request — PUBLIC_DENYLIST unavailable; generic patterns only."
+            && { [ "${{ github.event.pull_request.head.repo.full_name }}" != "${{ github.repository }}" ] \
+              || [ "${{ github.actor }}" = "dependabot[bot]" ]; }; then
+            echo "Fork or Dependabot pull request — PUBLIC_DENYLIST unavailable; generic patterns only."
             python scripts/check_public_clean.py --allowlist scripts/public-export.txt
           else
             echo "::error::PUBLIC_DENYLIST secret is missing for a same-repository event"

@@ -475,10 +475,10 @@ def test_deploy_site_workflow_is_manual_dispatch_with_a_version_input():
 
 def test_release_pipeline_pins_new_third_party_actions_with_version_comments():
     text = RELEASE_PATH.read_text(encoding="utf-8")
-    for action, comment in (
-        ("docker/setup-qemu-action", "# v3.7.0"),
-        ("anchore/sbom-action", "# v0.24.4"),
-        ("actions/attest-build-provenance", "# v4.2.2"),
+    for action in (
+        "docker/setup-qemu-action",
+        "anchore/sbom-action",
+        "actions/attest-build-provenance",
     ):
         matching = [
             line.strip()
@@ -487,10 +487,9 @@ def test_release_pipeline_pins_new_third_party_actions_with_version_comments():
         ]
         assert matching, f"{action} missing from release.yml"
         for line in matching:
-            assert comment in line, line
             ref = line.split("uses:", 1)[1].split("#", 1)[0].strip()
-            sha = ref.split("@", 1)[1]
-            assert re.fullmatch(r"[0-9a-f]{40}", sha), ref
+            comment = line.split("#", 1)[1].strip() if "#" in line else None
+            assert _uses_line_errors(ref, f"# {comment}" if comment else None) == [], line
 
 
 def test_ruff_config_gates_e4_e7_e9_f_and_teaches_py312():
@@ -536,16 +535,26 @@ def _public_clean_run() -> str:
     return step["run"]
 
 
-def _render_public_clean(run: str, *, event_name: str, head_repo: str, repo: str) -> str:
+def _render_public_clean(
+    run: str, *, event_name: str, head_repo: str, repo: str, actor: str = "oleksii-klots"
+) -> str:
     return (
         run.replace("${{ github.event_name }}", event_name)
         .replace("${{ github.event.pull_request.head.repo.full_name }}", head_repo)
         .replace("${{ github.repository }}", repo)
+        .replace("${{ github.actor }}", actor)
     )
 
 
 def _run_public_clean_branch(
-    tmp_path: Path, *, run: str, event_name: str, head_repo: str, repo: str, denylist: str | None
+    tmp_path: Path,
+    *,
+    run: str,
+    event_name: str,
+    head_repo: str,
+    repo: str,
+    denylist: str | None,
+    actor: str = "oleksii-klots",
 ) -> tuple[subprocess.CompletedProcess, str]:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
@@ -563,7 +572,7 @@ def _run_public_clean_branch(
     }
     if denylist is not None:
         env["PUBLIC_DENYLIST"] = denylist
-    rendered = _render_public_clean(run, event_name=event_name, head_repo=head_repo, repo=repo)
+    rendered = _render_public_clean(run, event_name=event_name, head_repo=head_repo, repo=repo, actor=actor)
     result = subprocess.run(
         ["bash", "-e", "-c", rendered],
         env=env,
@@ -601,7 +610,23 @@ def test_public_clean_fork_pr_without_secret_falls_back_to_generic_allowlist_sca
     assert result.returncode == 0, result.stderr
     assert captured == "scripts/check_public_clean.py --allowlist scripts/public-export.txt"
     assert "--require-denylist" not in captured
-    assert "Fork pull request" in result.stdout
+    assert "generic patterns only" in result.stdout
+
+
+def test_public_clean_dependabot_pull_request_without_secret_falls_back_to_generic_scan(tmp_path):
+    result, captured = _run_public_clean_branch(
+        tmp_path,
+        run=_public_clean_run(),
+        event_name="pull_request",
+        head_repo="oleksii-klots/gart-gym-tracker",
+        repo="oleksii-klots/gart-gym-tracker",
+        denylist=None,
+        actor="dependabot[bot]",
+    )
+    assert result.returncode == 0, result.stderr
+    assert captured == "scripts/check_public_clean.py --allowlist scripts/public-export.txt"
+    assert "--require-denylist" not in captured
+    assert "generic patterns only" in result.stdout
 
 
 @pytest.mark.parametrize(
