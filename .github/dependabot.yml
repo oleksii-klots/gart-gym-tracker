@@ -22,6 +22,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # The offline browser runtime pins Pyodide wheels for CPython 3.12 and the
+      # Docker base image must stay on 3.12 until that lock is regenerated.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:
