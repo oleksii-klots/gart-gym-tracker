@@ -92,7 +92,7 @@ build fails before upload when either cap would be exceeded.
 
 ## 5. How a release publishes
 
-Pushing a `v*` tag (for example `v0.1.88`) triggers `.github/workflows/release.yml`:
+Pushing a `v*` tag (for example `v1.0.0`) triggers `.github/workflows/release.yml`:
 
 1. `guard` checks the tag is `vMAJOR.MINOR.PATCH`; a tag like `v0.1` or `vnext` fails fast
    naming the tag before any build.

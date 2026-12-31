@@ -42,12 +42,14 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the pull-request checklist and cop
 
 ```
 backend/      db.py (schema+seed), seed.py (exercise pool), generator.py, ai.py,
+              catalog_search.py, digest.py, zones.py, photos.py,
               main.py (API + static), i18n.py
 static/       index.html, app.js, draft.js, timer.js, i18n.js, styles.css, sw.js,
-              manifest.webmanifest, icons/
+              local-runtime.js, local-worker.js, build-info.js,
+              manifest.webmanifest, icons/, exercises/
 site/         landing page assets (screenshots, illustrations, styles, script)
 tests/        pytest suite and node test suites
-docs/         guides and the design-language reference (index: docs/README.md)
+docs/         guides, architecture overview, ADRs and the design-language reference (index: docs/README.md)
 data/         SQLite database (gitignored, created at first start)
 openspec/     specs + change history
 scripts/      build_static.py, import_exercises.py, release_notes.py, make_icons.py,
@@ -70,9 +72,9 @@ It reads only `scripts/fedb/` (snapshot, curator's manifest, Ukrainian names), n
 Rows are keyed by `exercises.source_id`, so a second run adds nothing and changes nothing.
 Exercises whose English name matches a seeded row are not duplicated: the seeded row gains
 `name_en`. A selected exercise with no Ukrainian name aborts the run with its name instead of
-importing an untranslated entry. Exercises the curator flagged as risky for the shoulder are
-stored with `shoulder_safe = 0`: they stay in the library and can be logged, but the generator
-never picks them.
+importing an untranslated entry. Exercises flagged as risky for any of the four joint-safety zones
+(`shoulder_safe`, `lower_back_safe`, `knee_safe`, `wrist_safe` = `0`) stay in the library and can
+still be logged manually, while the generator skips them whenever that zone is restricted.
 
 ## API route overview
 
@@ -81,20 +83,19 @@ never picks them.
 | GET | `/health` | liveness: `{"status":"ok","service":"gym-tracker","version":"vX.Y.Z"}` |
 | GET | `/api/version` | the running release: `{"version":"vX.Y.Z"}` |
 | GET | `/api/muscle-groups` | taxonomy |
-| GET | `/api/exercises?group=` | active exercises (optional group filter) |
-| POST | `/api/exercises` | add exercise |
-| PATCH | `/api/exercises/{id}` | edit exercise |
-| DELETE | `/api/exercises/{id}` | deactivate (soft delete) |
-| GET | `/api/settings` | generator settings |
-| PUT | `/api/settings` | update settings |
-| GET/POST | `/api/workouts/generate` | build a workout (`day=1|2`, optional per-group count) |
+| GET / POST / PATCH / DELETE | `/api/templates`, `/api/templates/{id}`, `/api/templates/reorder` | manage customizable workout templates and cycle order |
+| GET | `/api/exercises?group=` | active exercises (optional group, level, hidden filters) |
+| POST / PATCH / DELETE | `/api/exercises`, `/api/exercises/{id}` | add, edit, or deactivate (soft delete) an exercise |
+| PUT / DELETE / GET | `/api/exercises/{id}/photos` | upload, remove, or serve custom WebP exercise frames |
+| GET / PUT | `/api/settings` | generator settings and language |
+| PUT | `/api/restrictions` | update active 4-zone joint-safety restrictions |
+| GET / POST | `/api/workouts/generate` | build a workout from a `template_id`, custom muscle groups, or starter `day` |
 | POST | `/api/workouts/swap` | replace one selected exercise |
-| POST | `/api/sessions` | log a session (date, duration, calories, exercises) |
-| GET | `/api/sessions` | history, newest first |
-| GET | `/api/sessions/{id}` | one session |
-| PATCH | `/api/sessions/{id}` | update date/duration/calories |
-| DELETE | `/api/sessions/{id}` | delete a session and its exercise rows (permanent; 404 if missing) |
-| PATCH | `/api/sessions/{id}/exercises/{sessionExerciseId}` | toggle `completed` |
+| POST / GET / PATCH / DELETE | `/api/sessions`, `/api/sessions/{id}` | log, list, edit, or permanently delete sessions (404 if missing) |
+| PATCH | `/api/sessions/{id}/exercises/{sessionExerciseId}` | toggle `completed` and update sets |
+| GET | `/api/history/digest` | 14 / 30 / 90-day training cadence, tonnage and balance digest |
+| GET / POST | `/api/backup/export`, `/api/backup/inspect`, `/api/backup/import` | export, preview, and restore SQLite backups |
+| GET / POST | `/api/ai/status`, `/api/ai/*` | optional AI coach endpoints (exercise coach, steer, explain, debrief, digest, catalog search) |
 
 Interactive docs: <http://127.0.0.1:8099/docs>.
 
