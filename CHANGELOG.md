@@ -19,6 +19,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   highlights, and framing that positions the built-in 2-day split as a starter example alongside
   customizable workout templates and Custom Day; updated `docs/development.md`,
   `docs/configuration.md`, and `docs/deployment.md` to match.
+- GitHub Actions pins raised to their current majors: `actions/checkout` 7.0.1,
+  `docker/build-push-action` 7.4.0, `docker/setup-buildx-action` 4.4.1,
+  `docker/setup-qemu-action` 4.4.0 and `docker/login-action` 4.8.0.
 
 ## [0.1.90] - 2026-12-29
 
