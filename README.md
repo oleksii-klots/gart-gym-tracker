@@ -27,7 +27,7 @@ self-host your own private copy in a single container.
   per muscle group (2–4, default 3), at least one compound lift per group, experience-level
   filtering, and automatic rotation across recent sessions (default window 3, at most 2 repeats)
   plus one-tap swaps for any exercise.
-- 🛡️ **4-zone joint safety** — flag sensitive areas (shoulders, lower back, knees, wrists) and GART
+- 🛡️ **4-zone joint safety** — flag sensitive areas (shoulders, lower back, knees, elbows/wrists) and GART
   automatically keeps risky movements out of your generated plans while offering safe alternatives.
 - ⏱️ **Effortless session tracking** — log weight, reps, or duration per set, use the built-in rest
   timer and workout stopwatch, and record effort rating, body weight, notes, and completion.

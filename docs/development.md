@@ -73,7 +73,7 @@ Rows are keyed by `exercises.source_id`, so a second run adds nothing and change
 Exercises whose English name matches a seeded row are not duplicated: the seeded row gains
 `name_en`. A selected exercise with no Ukrainian name aborts the run with its name instead of
 importing an untranslated entry. Exercises flagged as risky for any of the four joint-safety zones
-(`shoulder_safe`, `lower_back_safe`, `knee_safe`, `wrist_safe` = `0`) stay in the library and can
+(`shoulder_safe`, `lower_back_safe`, `knee_safe`, `elbow_wrist_safe` = `0`) stay in the library and can
 still be logged manually, while the generator skips them whenever that zone is restricted.
 
 ## API route overview
@@ -86,7 +86,7 @@ still be logged manually, while the generator skips them whenever that zone is r
 | GET / POST / PATCH / DELETE | `/api/templates`, `/api/templates/{id}`, `/api/templates/reorder` | manage customizable workout templates and cycle order |
 | GET | `/api/exercises?group=` | active exercises (optional group, level, hidden filters) |
 | POST / PATCH / DELETE | `/api/exercises`, `/api/exercises/{id}` | add, edit, or deactivate (soft delete) an exercise |
-| PUT / DELETE / GET | `/api/exercises/{id}/photos` | upload, remove, or serve custom WebP exercise frames |
+| PUT / DELETE | `/api/exercises/{id}/photos` | upload or remove custom WebP exercise frames (served at `GET /api/exercises/{id}/photos/{frame}.webp`) |
 | GET / PUT | `/api/settings` | generator settings and language |
 | PUT | `/api/restrictions` | update active 4-zone joint-safety restrictions |
 | GET / POST | `/api/workouts/generate` | build a workout from a `template_id`, custom muscle groups, or starter `day` |
