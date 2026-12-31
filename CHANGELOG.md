@@ -13,6 +13,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   policies, code of conduct, issue and pull-request templates, changelog, `.editorconfig` and
   Dependabot configuration.
 
+- Commit identity guard in CI: `scripts/check_commit_identities.py` rejects commit author and
+  committer e-mails with internal-only domains (bare hostnames, `localhost`, `.lan`, `.local`,
+  `.internal`, `.localdomain`, `.home.arpa`); the `ci.yml` checkout now fetches the full history
+  and runs the guard on every event.
+
 ### Changed
 
 - Refreshed `README.md` and `README.uk.md` with a warmer, feature-first introduction, emoji
