@@ -63,6 +63,11 @@ AI configuration is strict (see the module docstring in `backend/ai.py`):
 Per-group count `3`, compound minimum `1`, rotation window `3` sessions, allowed repeats `2`.
 Editable in the UI (Settings) or via `PUT /api/settings`.
 
+Workout templates are seeded with a 2-day starter split as an example and can be freely added,
+edited, reordered, or removed in the UI or via `/api/templates` (alongside on-demand Custom Day
+generation). Active 4-zone joint-safety restrictions (`shoulder`, `lower_back`, `knee`, `elbow_wrist`)
+are stored in SQLite and updated via `PUT /api/restrictions`.
+
 ## Language and reference data
 
 - User-facing text is bilingual — English (`en`) and Ukrainian (`uk`). Frontend strings live in

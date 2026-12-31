@@ -4,19 +4,15 @@ English | [Українська](README.uk.md)
 
 [![CI](https://github.com/oleksii-klots/gart-gym-tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oleksii-klots/gart-gym-tracker/actions/workflows/ci.yml) [![CodeQL](https://github.com/oleksii-klots/gart-gym-tracker/actions/workflows/security.yml/badge.svg?branch=main&label=CodeQL)](https://github.com/oleksii-klots/gart-gym-tracker/actions/workflows/security.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/oleksii-klots/gart-gym-tracker/badge)](https://securityscorecards.dev/viewer/?uri=github.com/oleksii-klots/gart-gym-tracker) [![Codecov](https://codecov.io/gh/oleksii-klots/gart-gym-tracker/branch/main/graph/badge.svg)](https://codecov.io/gh/oleksii-klots/gart-gym-tracker) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Release](https://img.shields.io/github/v/release/oleksii-klots/gart-gym-tracker)](https://github.com/oleksii-klots/gart-gym-tracker/releases) [![GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Foleksii--klots%2Fgart--gym--tracker-2496ED?logo=docker&logoColor=white)](https://github.com/oleksii-klots/gart-gym-tracker/pkgs/container/gart-gym-tracker) [![Python 3.12](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/) [![Live demo](https://img.shields.io/badge/live%20demo-gart.codecraft.pp.ua-22c55e)](https://gart.codecraft.pp.ua)
 
+🏋️ **Smart strength workouts that adapt to you — 100% offline, private, and built around your routine.**
+
 - **EN:** GART — **G**ym · **A**daptive · **R**outine · **T**racker
 - **UK:** ГАРТ — **Г**енератор · **А**налітика · **Р**езультат · **Т**ренування (*Адаптивний трекер силових тренувань*)
 
-Adaptive strength workout generator & session log — with an optional AI coach.
-Runs both as a 100% offline phone/web PWA (hosted on Cloudflare Workers Static Assets) and as a
-single self-hosted Docker container serving the FastAPI JSON API and vanilla-JS PWA against one
-SQLite file (`gym.db`).
-
-The interface, exercise catalog, PWA manifest, and optional AI Coach are **bilingual (English `en`
-and Ukrainian `uk`)**, while technical identifiers stay **English**: `muscle_group_id` slugs
-(`back`, `quads`, …), `type`/`equipment` enum values, API routes, and JSON field names.
-
-Stack: Python 3.12 · FastAPI · SQLite (stdlib `sqlite3`, WAL) · vanilla JS PWA · Docker.
+Plan fresh workouts in seconds, protect sensitive joints, log sets with built-in timers, and see
+real progress over time — with an optional AI coach whenever you want a second opinion. No
+accounts, no subscriptions, no cloud lock-in: open it straight on your phone as an offline PWA or
+self-host your own private copy in a single container.
 
 ![GART session screen](site/assets/screens/en/session.png)
 
@@ -24,31 +20,41 @@ Stack: Python 3.12 · FastAPI · SQLite (stdlib `sqlite3`, WAL) · vanilla JS PW
 
 ## Features
 
-- **Offline PWA** — installable on iPhone and Android; once loaded it works without a network, and
-  the same bundle is served as `/app/` on Cloudflare Workers Static Assets.
-- **Adaptive generator + rotation** — the generator builds a two-day split (day 1: back, chest,
-  biceps, triceps; day 2: shoulders, quads, hamstrings/glutes and calves) with 3 exercises per
-  group by default (2–4) and at least one compound per group. An exercise is not reused for the
-  same group within the last N same-day sessions (default 3), with at most 2 repeats versus the
-  previous session and a per-exercise swap.
-- **Bilingual UI** — English and Ukrainian (`en` / `uk`) interface, exercise catalog and manifest,
-  switchable at runtime.
-- **History + digest** — session log with date, duration, calories and per-exercise completion,
-  plus a 14/30/90-day digest of cadence, volume and muscle balance.
-- **Optional AI coach** — an OpenAI-compatible coach for technique cues, safety alternatives and
-  history summaries; disabled unless configured.
-- **Exercise catalog with illustrations** — a curated pool with bilingual names and instructions
-  and AI-generated watercolour start/end illustrations.
-- **Self-hosted Docker** — one container, one SQLite file (`gym.db`), pinned release image.
+- 🎯 **Your routine, your way** — ships with a ready-made 2-day starter split as an example so you
+  can jump in immediately, while letting you create, rename, reorder, and customize any number of
+  workout days and muscle-group combinations — or spin up a one-off **Custom Day** anytime.
+- 🔄 **Adaptive generator & smart rotation** — builds balanced workouts with configurable exercises
+  per muscle group (2–4, default 3), at least one compound lift per group, experience-level
+  filtering, and automatic rotation across recent sessions (default window 3, at most 2 repeats)
+  plus one-tap swaps for any exercise.
+- 🛡️ **4-zone joint safety** — flag sensitive areas (shoulders, lower back, knees, elbows/wrists) and GART
+  automatically keeps risky movements out of your generated plans while offering safe alternatives.
+- ⏱️ **Effortless session tracking** — log weight, reps, or duration per set, use the built-in rest
+  timer and workout stopwatch, and record effort rating, body weight, notes, and completion.
+- 📊 **History & 14 / 30 / 90-day digest** — visual overview of training cadence, completion rate,
+  tonnage trends, body-weight sparkline, effort distribution, and muscle-group balance.
+- 🎨 **296+ bilingual exercises with illustrations** — curated catalog with English & Ukrainian
+  names, step-by-step instructions, and start/end watercolour illustrations — plus add your own
+  custom exercises and photos.
+- 🤖 **Optional AI coach** — ask for technique cues, joint-safe swaps, workout tweaks, or history
+  summaries with any OpenAI-compatible provider (OpenAI, Ollama, etc.); stays completely off unless
+  you configure it.
+- 📱 **Offline-first PWA & private data** — install on iPhone or Android and train with zero signal
+  (served at `/app/` via Cloudflare Workers Static Assets); export/import backups anytime, or
+  self-host on your own server.
+- 🌍 **Bilingual (`en` / `uk`)** — switch between English and Ukrainian at runtime across the
+  interface, exercise catalog, PWA manifest, and optional AI coach.
 
 ## Live demo
 
-Try the public instance at [https://gart.codecraft.pp.ua](https://gart.codecraft.pp.ua) and open
-the installable app at [https://gart.codecraft.pp.ua/app/](https://gart.codecraft.pp.ua/app/).
+🚀 Try GART right in your browser at **[gart.codecraft.pp.ua](https://gart.codecraft.pp.ua)** or
+jump straight into the installable offline app at
+**[gart.codecraft.pp.ua/app/](https://gart.codecraft.pp.ua/app/)**. Once loaded, it runs
+completely offline on your device.
 
 ## Quick start
 
-Run the pinned Docker image with Compose:
+Prefer self-hosting on your own server? Run the pinned Docker image with Compose:
 
 ```yaml
 services:
@@ -136,9 +142,15 @@ rollback runbook are documented in [docs/deployment.md](docs/deployment.md).
 
 ## Architecture
 
+Stack: Python 3.12 · FastAPI · SQLite (stdlib `sqlite3`, WAL) · zero-build vanilla-JS PWA · Docker.
+
 GART is a FastAPI backend serving the vanilla-JS PWA against one SQLite file (`gym.db`); the
-public site and offline `/app/` bundle are static assets built from the same repository. The
-system overview — components, runtime modes, release flow, module map and data model — is in
+public site and offline `/app/` bundle are static assets built from the same repository (running
+the backend locally in the browser via Pyodide + IndexedDB). User-facing copy is bilingual (`en` /
+`uk`), while technical identifiers stay English (`muscle_group_id` slugs, `type`/`equipment` enums,
+API routes, JSON field names).
+
+The system overview — components, runtime modes, release flow, module map and data model — is in
 [docs/architecture.md](docs/architecture.md); the decisions behind it are in
 [docs/adr/README.md](docs/adr/README.md). The published capability specs live in
 `openspec/specs/` — start with

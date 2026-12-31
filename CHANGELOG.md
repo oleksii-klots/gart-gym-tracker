@@ -13,6 +13,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   policies, code of conduct, issue and pull-request templates, changelog, `.editorconfig` and
   Dependabot configuration.
 
+### Changed
+
+- Refreshed `README.md` and `README.uk.md` with a warmer, feature-first introduction, emoji
+  highlights, and framing that positions the built-in 2-day split as a starter example alongside
+  customizable workout templates and Custom Day; updated `docs/development.md`,
+  `docs/configuration.md`, and `docs/deployment.md` to match.
+
 ## [0.1.90] - 2026-12-29
 
 ### Added
