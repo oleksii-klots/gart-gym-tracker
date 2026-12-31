@@ -19,6 +19,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   highlights, and framing that positions the built-in 2-day split as a starter example alongside
   customizable workout templates and Custom Day; updated `docs/development.md`,
   `docs/configuration.md`, and `docs/deployment.md` to match.
+- Dependency refresh from Dependabot: `fastapi` 0.169.1, `uvicorn` 0.58.0 and `pyyaml` 6.0.5,
+  with the bundled FastAPI wheel (size, sha256, URL) and its `typing-extensions` constraint
+  (`>=4.13.0`) refreshed in `scripts/offline_runtime_lock.json`.
 
 ## [0.1.90] - 2026-12-29
 

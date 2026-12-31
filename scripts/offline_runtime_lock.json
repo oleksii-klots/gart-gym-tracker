@@ -98,11 +98,11 @@
   "wheels": [
     {
       "name": "fastapi",
-      "version": "0.165.0",
-      "file": "fastapi-0.165.0-py3-none-any.whl",
-      "url": "https://files.pythonhosted.org/packages/c4/c1/3b74c030262a1b38b1fee180f80b4007bbc11c9ac12028cb18c7bcecaec9/fastapi-0.165.0-py3-none-any.whl",
-      "size": 159475,
-      "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b"
+      "version": "0.169.1",
+      "file": "fastapi-0.169.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/4d/44/56f322228e3be06180d3576bb4fed44d6c0568aab628181b5cf58c209a5e/fastapi-0.169.1-py3-none-any.whl",
+      "size": 169905,
+      "sha256": "36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995"
     },
     {
       "name": "starlette",
@@ -211,37 +211,37 @@
   "constraints": [
     {
       "package": "starlette",
-      "required_by": "fastapi 0.165.0",
+      "required_by": "fastapi 0.169.1",
       "specifier": ">=1.6.0"
     },
     {
       "package": "anyio",
-      "required_by": "fastapi 0.165.0",
+      "required_by": "fastapi 0.169.1",
       "specifier": ">=4.1.0"
     },
     {
       "package": "pydantic",
-      "required_by": "fastapi 0.165.0",
+      "required_by": "fastapi 0.169.1",
       "specifier": ">=2.9.0"
     },
     {
       "package": "typing-extensions",
-      "required_by": "fastapi 0.165.0",
-      "specifier": ">=4.8.0"
+      "required_by": "fastapi 0.169.1",
+      "specifier": ">=4.13.0"
     },
     {
       "package": "typing-inspection",
-      "required_by": "fastapi 0.165.0",
+      "required_by": "fastapi 0.169.1",
       "specifier": ">=0.4.2"
     },
     {
       "package": "annotated-doc",
-      "required_by": "fastapi 0.165.0",
+      "required_by": "fastapi 0.169.1",
       "specifier": ">=0.0.2"
     },
     {
       "package": "opentelemetry-api",
-      "required_by": "fastapi 0.165.0",
+      "required_by": "fastapi 0.169.1",
       "specifier": ">=1.44.0"
     },
     {
