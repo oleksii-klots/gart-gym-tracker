@@ -22,6 +22,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Dependency refresh from Dependabot: `fastapi` 0.169.1, `uvicorn` 0.58.0 and `pyyaml` 6.0.5,
   with the bundled FastAPI wheel (size, sha256, URL) and its `typing-extensions` constraint
   (`>=4.13.0`) refreshed in `scripts/offline_runtime_lock.json`.
+- GitHub Actions pins raised to their current majors: `actions/checkout` 7.0.1,
+  `docker/build-push-action` 7.4.0, `docker/setup-buildx-action` 4.4.1,
+  `docker/setup-qemu-action` 4.4.0 and `docker/login-action` 4.8.0.
 
 ## [0.1.90] - 2026-12-29
 
