@@ -185,3 +185,75 @@ def test_repository_history_is_clean_under_the_guard():
         timeout=60,
     )
     assert result.returncode == 0, result.stdout
+
+
+@pytest.mark.parametrize(
+    "email",
+    ["", "not-an-email", "dev@", "dev@buildbox", "dev@service.localhost", "dev@example.com."],
+)
+def test_edge_cases_never_crash_and_explain_the_refusal(email):
+    problem = check_commit_identities.email_problem(email)
+    if email == "dev@example.com.":
+        assert problem is None
+    else:
+        assert problem
+
+
+def test_main_accepts_the_all_flag_and_reports_clean_history(tmp_path, capsys):
+    repo = _init_repo(tmp_path)
+    _commit(repo, "fine", "dev@example.com")
+    assert check_commit_identities.main(["--repo", str(repo), "--all"]) == 0
+    assert "1 commit(s) clean" in capsys.readouterr().out
+
+
+def test_main_exits_one_and_annotates_when_an_internal_identity_exists(tmp_path, capsys):
+    repo = _init_repo(tmp_path)
+    _commit(repo, "leak", "agent@" + "buildbox" + ".lan")
+    assert check_commit_identities.main(["--repo", str(repo)]) == 1
+    out = capsys.readouterr().out
+    assert "::error::commit" in out
+    assert "author e-mail" in out
+
+
+def test_main_honours_range_and_only_reports_commits_inside_it(tmp_path, capsys):
+    repo = _init_repo(tmp_path)
+    _commit(repo, "legacy", "agent@" + "buildbox" + ".lan")
+    base = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    _commit(repo, "fresh", "dev@example.com")
+    assert check_commit_identities.main(["--repo", str(repo), "--range", f"{base}..HEAD"]) == 0
+    assert "1 commit(s) clean" in capsys.readouterr().out
+
+
+def test_main_exits_two_when_git_cannot_read_the_repository(tmp_path, capsys):
+    assert check_commit_identities.main(["--repo", str(tmp_path / "missing")]) == 2
+    assert "check_commit_identities" in capsys.readouterr().err
+
+
+def test_iter_commits_yields_sha_emails_and_subject(tmp_path):
+    repo = _init_repo(tmp_path)
+    _commit(repo, "payload", "dev@example.com")
+    rows = list(check_commit_identities.iter_commits(str(repo), None))
+    assert len(rows) == 1
+    sha, author_email, committer_email, subject = rows[0]
+    assert len(sha) == 40
+    assert author_email == "dev@example.com"
+    assert committer_email == "dev@example.com"
+    assert subject == "payload"
+
+
+def test_scan_counts_the_commits_and_reports_both_roles(tmp_path):
+    repo = _init_repo(tmp_path)
+    _commit(repo, "clean", "dev@example.com")
+    scanned, findings = check_commit_identities.scan(str(repo), None)
+    assert scanned == 1 and findings == []
+    _commit(repo, "dirty", "root@" + "buildbox", committer_email="ci@" + "box.internal")
+    scanned, findings = check_commit_identities.scan(str(repo), None)
+    assert scanned == 2
+    assert len(findings) == 2
+    assert any("author e-mail" in f for f in findings)
+    assert any("committer e-mail" in f for f in findings)
