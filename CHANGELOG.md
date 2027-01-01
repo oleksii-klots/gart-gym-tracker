@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-01
+
 ### Added
 
 - Open-source repository hygiene: MIT `LICENSE`, third-party notices, contributing and security
@@ -33,6 +35,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - GitHub Actions pins raised to their current majors: `actions/checkout` 7.0.1,
   `docker/build-push-action` 7.4.0, `docker/setup-buildx-action` 4.4.1,
   `docker/setup-qemu-action` 4.4.0 and `docker/login-action` 4.8.0.
+- Landing-site and README screenshots refreshed from the current app UI: the eight images under
+  `site/assets/screens/{en,uk}/` (`workout`, `session`, `history`, `catalog`, 780x1688) now show the
+  brand header, the session `Log sets` / `Add note` controls, the history `Period digest` card and
+  the `Coach` action on exercise cards.
 
 ## [0.1.90] - 2026-12-29
 
