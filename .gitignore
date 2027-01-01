@@ -22,3 +22,10 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# test/coverage artifacts
+.coverage
+.coverage.*
+coverage.xml
+coverage.json
+htmlcov/

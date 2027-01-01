@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   policies, code of conduct, issue and pull-request templates, changelog, `.editorconfig` and
   Dependabot configuration.
 
+- Social preview banner: `site/assets/social-preview.png` (1280x640, generated from the logo by
+  `scripts/make_social_preview.py`) plus Open Graph / Twitter card tags on the landing page.
+
 - Commit identity guard in CI: `scripts/check_commit_identities.py` rejects commit author and
   committer e-mails with internal-only domains (bare hostnames, `localhost`, `.lan`, `.local`,
   `.internal`, `.localdomain`, `.home.arpa`); the `ci.yml` checkout now fetches the full history
