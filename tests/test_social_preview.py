@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from scripts import make_social_preview
@@ -41,3 +42,19 @@ def test_landing_page_declares_the_social_preview_image():
     assert '<meta name="twitter:image" content="{{PUBLIC_SITE_URL}}/assets/social-preview.png">' in html
     assert '<meta property="og:image:width" content="1280">' in html
     assert '<meta property="og:image:height" content="640">' in html
+
+
+def _has_fonts() -> bool:
+    return all(
+        any(Path(candidate).is_file() for candidate in make_social_preview.FONT_CANDIDATES[weight])
+        for weight in ("bold", "regular")
+    )
+
+
+@pytest.mark.skipif(not _has_fonts(), reason="no system font available for the banner")
+def test_generator_renders_the_card_into_the_given_path(tmp_path, monkeypatch):
+    target = tmp_path / "card.png"
+    monkeypatch.setattr(make_social_preview, "OUT_PATH", target)
+    assert make_social_preview.main() == 0
+    with Image.open(target) as image:
+        assert image.size == (1280, 640)

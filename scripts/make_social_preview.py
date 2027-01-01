@@ -193,7 +193,11 @@ def render() -> Image.Image:
 def main() -> int:
     image = render()
     image.save(OUT_PATH, "PNG", optimize=True)
-    print("wrote %s (%dx%d)" % (OUT_PATH.relative_to(ROOT), WIDTH, HEIGHT))
+    try:
+        shown = OUT_PATH.relative_to(ROOT)
+    except ValueError:
+        shown = OUT_PATH
+    print("wrote %s (%dx%d)" % (shown, WIDTH, HEIGHT))
     return 0
 
 
